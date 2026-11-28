@@ -154,11 +154,11 @@ Keep to these steps. Don't invent in-between sizes.
 
 ### 6.1 Header (`src/components/Nav.tsx`)
 
-- Three zones: name on the left (serif, surname italic and muted, green square dot), tag row centred, theme toggle on the right.
+- Three zones: a square ink home tag with the pixel `home` icon on the left, the tag row centred, the theme toggle on the right. No name or logo in the header.
 - Tags: WORK, WRITING, ABOUT, MORE ▾, CONTACT, in that order, coloured `--t1` to `--t5`.
 - Tags drop in one by one on load (60ms stagger). The current page's tag gets an ink outline (`aria-current="page"`).
 - Sticky. Transparent at the top, then paper at 82% opacity with a 12px blur and a bottom hairline once scrolled.
-- Phones: tags move to their own centred row under the name. No hamburger menu.
+- Phones: tags move to their own centred row under the home tag. No hamburger menu.
 - MORE opens a dropdown (CV, Music, Books, Gear, Socials) on hover or click and closes on Escape or an outside click.
 
 ### 6.2 Paper tag (`.tag`)
@@ -222,7 +222,7 @@ All icons are **pixel icons** drawn on a small grid, defined in `src/components/
 - Rendered as one SVG path in `currentColor`, with `shape-rendering: crispEdges`. They inherit text colour.
 - Default size 12px, which is the height of a 9-row grid. Use 9–15px. Inside tags use 11px.
 - Decorative by default (`aria-hidden`). Pass `label` only when the icon is the only content of a control.
-- Available: `arrow-right`, `arrow-left`, `arrow-up`, `arrow-down`, `arrow-up-right`, `download`, `chevron-down`, `close`, `check`, `sun`, `moon`, `mail`, plus brand marks `x`, `linkedin`, `telegram`.
+- Available: `arrow-right`, `arrow-left`, `arrow-up`, `arrow-down`, `arrow-up-right`, `download`, `chevron-down`, `close`, `check`, `sun`, `moon`, `home`, `mail`, plus brand marks `x`, `linkedin`, `telegram`.
 - Meanings: `arrow-right` = go to an internal page; `arrow-up-right` = opens an external site; `arrow-left` = back; `arrow-up` = back to top; `download` = file download.
 - **To add an icon,** draw it in the `GRIDS` object as rows of `#` (filled) and `.` (empty), all rows the same width. Prefer 9×9 for UI glyphs and up to 11×11 for brand marks. Strokes are one cell thick. Check it at 3× zoom in both themes.
 - Icon containers are square (2–3px radius), never circles.

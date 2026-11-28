@@ -91,7 +91,7 @@ function MoreMenu({ color, delay }: { color: string; delay: number }) {
  * On phones the tags drop to their own row; no hamburger needed.
  */
 export default function Nav() {
-  const { copy, profile } = useContent();
+  const { copy } = useContent();
   const t = copy.nav;
   const links = navLinks(t);
   const pathname = usePathname();
@@ -118,12 +118,14 @@ export default function Nav() {
       }}
     >
       <div className="wrap grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 py-3.5 md:grid-cols-[1fr_auto_1fr] md:py-5">
-        <Link href="/" className="group inline-flex items-center gap-2 justify-self-start" aria-label={`${profile.profile.name}, home`}>
-          <span className="dot" aria-hidden />
-          <span className="serif text-[19px] leading-none tracking-[-0.03em]">
-            {profile.profile.name.split(" ")[0]}
-            <span className="italic text-muted transition-colors group-hover:text-accent"> {profile.profile.name.split(" ").slice(1).join(" ")}</span>
-          </span>
+        <Link
+          href="/"
+          aria-label={t.home}
+          title={t.home}
+          aria-current={pathname === "/" ? "page" : undefined}
+          className="tag tag-dark justify-self-start !w-[30px] !h-[30px] justify-center !px-0"
+        >
+          <Icon name="home" size={13} />
         </Link>
 
         <nav aria-label="Main" className="col-span-2 row-start-2 justify-self-center md:col-span-1 md:col-start-2 md:row-start-1">
