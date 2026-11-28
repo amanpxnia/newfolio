@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Newsreader, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { socialsConfirmed } from "@/content/site";
 import { getContent } from "@/lib/content";
@@ -7,9 +7,28 @@ import { ContentProvider } from "@/components/ContentProvider";
 import SourceTracker from "@/components/SourceTracker";
 import Cursor from "@/components/Cursor";
 
-const sans = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
-const serif = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", style: ["normal", "italic"], weight: ["400", "500"] });
-const mono = Space_Mono({ subsets: ["latin"], variable: "--font-space-mono", weight: ["400", "700"] });
+// Fonts are self-hosted (src/fonts) so builds never depend on reaching Google Fonts.
+const figtree = localFont({ src: "../fonts/figtree-latin-wght-normal.woff2", variable: "--font-figtree", weight: "300 900", display: "swap", fallback: ["system-ui", "sans-serif"], adjustFontFallback: false });
+const newsreader = localFont({
+  src: [
+    { path: "../fonts/newsreader-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
+    { path: "../fonts/newsreader-latin-wght-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  variable: "--font-newsreader",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+  adjustFontFallback: false,
+});
+const spaceMono = localFont({
+  src: [
+    { path: "../fonts/space-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/space-mono-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-space-mono",
+  display: "swap",
+  fallback: ["ui-monospace", "monospace"],
+  adjustFontFallback: false,
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile } = (await getContent()).profile;
@@ -52,7 +71,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ))}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className={`${sans.variable} ${serif.variable} ${mono.variable}`}><SourceTracker /><Cursor /><ContentProvider value={{ copy: content.copy, profile: content.profile, hero: content.hero }}>{children}</ContentProvider></body>
+      <body className={`${figtree.variable} ${newsreader.variable} ${spaceMono.variable}`}><SourceTracker /><Cursor /><ContentProvider value={{ copy: content.copy, profile: content.profile, hero: content.hero }}>{children}</ContentProvider></body>
     </html>
   );
 }
