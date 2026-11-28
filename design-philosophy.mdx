@@ -1,0 +1,324 @@
+---
+title: Design philosophy
+description: The single source of truth for how this site looks, moves and speaks. Read it before any design or UI change.
+updated: 2026-11-28
+---
+
+# Design philosophy
+
+This file is the brief for every design decision on the site. Anyone changing the UI, human or AI, should follow it. If a request conflicts with this file, follow the request, then update this file so it stays true.
+
+Tokens and component classes live in `src/app/globals.css`. Fonts live in `src/fonts`. Icons live in `src/components/ui/icons.tsx`. When this file and the code disagree, the code is the current state and this file should be fixed.
+
+---
+
+## 1. Concept
+
+**A warm editorial notebook with a typewriter's labels.**
+
+Cream paper, a classic serif for the voice, a monospace for the labels, and one confident blue. It should feel like a well-kept founder's notebook: calm, precise, a little playful in the details, never loud.
+
+Three words to test every change against: **quiet, precise, tactile.**
+
+- **Quiet.** Lots of paper. One accent colour. No gradients behind text, no glassy cards, no drop shadows on content.
+- **Precise.** Hairline rules, a strict type scale, square corners, tabular numbers, aligned edges.
+- **Tactile.** Small physical moments: paper tags that lift and tilt, a sheen that sweeps across them, a cursor that tilts and bursts on click, letters that rise into place.
+
+**Signature moments** (keep them, don't multiply them):
+1. The custom arrow cursor (tilts and turns blue over links, bursts on click).
+2. The coloured paper-tag header, where the other tags step back while one is hovered.
+3. The giant serif name along the bottom of the footer, with letters rising in.
+4. The rotating hero headline with its blue italic outcome.
+
+Do not add a fifth "wow" moment without removing one. One great moment beats ten average ones.
+
+---
+
+## 2. Principles
+
+1. **Paper first.** Whitespace is the main material. Sections breathe (96px on mobile, 152px on desktop).
+2. **One accent.** Cobalt blue is the only "brand" colour. The tag palette is for labels only, never for text or large surfaces (except work tiles, see 6.6).
+3. **Serif speaks, mono labels, sans explains.** Headlines in Newsreader, labels in Space Mono caps, reading text in Figtree. Never swap these roles.
+4. **Square, not round.** Corners are 2–4px. No pill-shaped buttons except the ShinyButton CTA. No round icon buttons.
+5. **Hairlines over boxes.** Separate content with 1px rules before reaching for a card.
+6. **Real content only.** Never invent metrics, clients, logos, testimonials or team members (see section 9).
+7. **Motion with a reason.** Every animation orients, reveals, rewards or delights, and every one has a reduced-motion fallback.
+8. **Both themes are first-class.** Every change is checked in light and dark mode.
+
+---
+
+## 3. Colour
+
+All colours are CSS variables on `:root`. Use the tokens (`var(--ink)`, or Tailwind `text-ink`, `bg-paper`, `border-rule` and so on). Never hard-code a hex value in a component, except brand marks that must stay fixed.
+
+### Light (default)
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--paper` | `#fffef8` | Page background. Warm cream, never pure white. |
+| `--ink` | `#111110` | Headlines and main text. |
+| `--muted` | `#5f5d57` | Body copy in secondary positions, ledes, labels. |
+| `--faint` | `#8f8c84` | Meta text: dates, counters, captions. |
+| `--rule` | `#ebe8dc` | Hairlines, borders, dividers. |
+| `--card` | `#f6f4ea` | The rare filled surface (cards, chips). |
+| `--accent` | `#0b4dff` | Cobalt. Links on hover, italic headline accents, focus rings, progress bar. |
+| `--accent-ink` | `#ffffff` | Text on an accent background. |
+| `--accent-soft` | `#e9eefc` | Very light accent wash (one highlighted block per page at most). |
+
+### Dark
+
+Dark mode is a **warm near-black**, not grey and not pure `#000`.
+
+| Token | Value |
+| --- | --- |
+| `--paper` | `#0b0b0a` |
+| `--ink` | `#f0eee6` |
+| `--muted` | `#a09d94` |
+| `--faint` | `#6d6a63` |
+| `--rule` | `#252421` |
+| `--card` | `#141412` |
+| `--accent` | `#7d97ff` |
+| `--accent-ink` | `#0b0b0a` |
+| `--accent-soft` | `#121833` |
+
+### Tag palette
+
+Five paper colours for the header tags and category chips. Always with dark text (`--tag-ink`).
+
+| Token | Light | Dark | Default use |
+| --- | --- | --- | --- |
+| `--t1` | `#a9c4f5` | `#8fb0ec` | Work |
+| `--t2` | `#cdb6e6` | `#b9a0d8` | Writing |
+| `--t3` | `#d6ef9a` | `#c3dd86` | About |
+| `--t4` | `#e7d56a` | `#d8c55c` | More |
+| `--t5` | `#e09a5c` | `#d58d52` | Contact |
+
+### Rules
+
+- Text on paper is `--ink`, `--muted` or `--faint`. Nothing else.
+- Accent is for **interaction and emphasis**: hover states, the italic accent phrase in a headline, focus rings. Never for whole paragraphs.
+- Tinted surfaces are made with `color-mix(in srgb, var(--tN) 28–40%, var(--paper))` so they adapt to dark mode.
+- The status dot is the only green (`#22a06b`). It means "live" or "current".
+- Theme switching uses `data-theme="light|dark"` on `html`, falling back to `prefers-color-scheme`. Any new colour must be defined in all three blocks of `globals.css`.
+
+---
+
+## 4. Typography
+
+Three families, self-hosted in `src/fonts` (OFL-1.1) and loaded with `next/font/local`. Never load fonts from Google at build time.
+
+| Role | Family | CSS variable | Where |
+| --- | --- | --- | --- |
+| Display / voice | **Newsreader** (variable, normal + italic) | `--font-newsreader` | Headlines, case-study names, big numbers in stories, footer wordmark, marquee |
+| Labels | **Space Mono** (400, 700) | `--font-space-mono` | Eyebrows, tags, chips, dates, metrics, counters |
+| Reading | **Figtree** (variable) | `--font-figtree` | Body copy, ledes, list text, form fields |
+
+### Scale
+
+Keep to these steps. Don't invent in-between sizes.
+
+| Class | Font | Size | Line height | Tracking |
+| --- | --- | --- | --- | --- |
+| `.h1` | Newsreader 400 | `clamp(44px, 8.4vw, 108px)` | 0.98 | -0.045em |
+| `.h2` | Newsreader 400 | `clamp(32px, 4.6vw, 56px)` | 1.04 | -0.035em |
+| `.h3` | Figtree 600 | 19px | 1.3 | -0.02em |
+| `.lede` | Figtree | `clamp(17px, 1.7vw, 20px)`, `--muted`, max 40ch | 1.55 | -0.01em |
+| body | Figtree | 16.5px | 1.6 | normal |
+| `.eyebrow` | Space Mono caps | 12px, `--muted` | normal | 0.02em |
+| `.num` | Space Mono, tabular | context | 1 | -0.05em |
+
+### Rules
+
+- **Headlines are sentences**, ending with a full stop: "Case studies." "Where I've built."
+- The **accent phrase** of a headline is italic and blue (`.accent` inside `.h1`, `.h2` or `.serif` becomes italic automatically). In the copy file, headlines split into `title` + `titleAccent`.
+- Weight 400 for serif display. Never bold Newsreader; use size for hierarchy.
+- Mono is always **uppercase** at small sizes (eyebrows, tags, dates).
+- Reading width: 55–70 characters (`max-w-[62ch]`).
+- Numbers that are compared or counted use `.num` (tabular figures).
+
+---
+
+## 5. Layout and space
+
+- **Container:** `.wrap` is 80% of the viewport from 768px up, and full width with a 16px gutter on phones. Never let content touch the edges.
+- **Sections:** `.section` is 96px vertical padding on mobile and 152px from 768px. Separate sections with `border-t border-rule`, not with background changes.
+- **Section heading:** eyebrow (mono caps) → `.h2` → optional `.lede`, max 640px wide, 56px gap below.
+- **Grids:** two columns for showcase content (work tiles), a label column + content column for detail pages (`Block`: 200px label, content max 62ch). Asymmetry is good; centring everything is not.
+- **Rows:** lists of posts, roles and markets use `.row`: hairline separated, title on the left, mono meta on the right.
+- **Radius:** 2px for tags, chips and small controls; 3–4px for cards and tiles. Nothing rounder (the ShinyButton CTA is the one exception).
+- **No horizontal scroll** at any width. Wide decorative elements get `overflow-x-clip` or `overflow-hidden`.
+
+---
+
+## 6. Components
+
+### 6.1 Header (`src/components/Nav.tsx`)
+
+- Three zones: name on the left (serif, surname italic and muted, green square dot), tag row centred, theme toggle on the right.
+- Tags: WORK, WRITING, ABOUT, MORE ▾, CONTACT, in that order, coloured `--t1` to `--t5`.
+- Tags drop in one by one on load (60ms stagger). The current page's tag gets an ink outline (`aria-current="page"`).
+- Sticky. Transparent at the top, then paper at 82% opacity with a 12px blur and a bottom hairline once scrolled.
+- Phones: tags move to their own centred row under the name. No hamburger menu.
+- MORE opens a dropdown (CV, Music, Books, Gear, Socials) on hover or click and closes on Escape or an outside click.
+
+### 6.2 Paper tag (`.tag`)
+
+The site's signature control. Use it for navigation, social links and anything that should feel like a physical label.
+
+- Space Mono caps, 14.5px (13px on phones), height 26px, 7px side padding, 2px radius.
+- Flat fill from `--tag-bg` (set inline: `style="--tag-bg: var(--t3)"`), dark text, inner white glow `inset 0 0 4px`.
+- Hover: lifts 2px and tilts -1.5°, and a white sheen sweeps across.
+- Group behaviour: wrap tags in `.tags` so the others fade to 55% and shrink slightly while one is hovered or focused.
+- `.tag-dark` inverts it (ink fill, paper text) for secondary groups like footer socials.
+
+### 6.3 Footer (`src/components/Footer.tsx`)
+
+- Tall and quiet. Serif closing line ("Let's build distribution *people remember.*") with the accent phrase italic and blue.
+- Dark social tags (X, LinkedIn, Telegram, plus Email when set) and an orange Contact tag.
+- Meta row in mono caps: © year and name, visitor counter, "Back to top ↑".
+- The name set huge (`clamp(64px, 17.5vw, 300px)`) at 13% ink, cropped by the bottom edge, surname in italic. Letters rise in with a 45ms stagger when it scrolls into view.
+
+### 6.4 Cursor (`src/components/Cursor.tsx`)
+
+- Only on fine pointers (`pointer: fine`). Touch devices keep native behaviour.
+- Ink arrow with a paper outline. Follows the pointer 1:1, with no trailing lag.
+- Over anything interactive: tilts -14°, scales to 1.08 and turns accent blue. On press: shrinks to 0.88 and bursts five short accent rays.
+- Hides over text fields so the native text cursor shows.
+- Reduced motion: same cursor, no rays.
+- If you add a new interactive element that isn't a link, button, label, summary or `.tag`, give it `role="button"` so the cursor reacts.
+
+### 6.5 Buttons and links
+
+- **Primary CTA:** `ShinyButton` (ink fill, cobalt gleaming edge, pill shape). One per view at most.
+- **Secondary:** `.btn .btn-ghost`, a hairline box with ink text.
+- **Inline links:** `.tlink`, ink text with a rule-coloured underline that turns accent on hover.
+- **List rows:** the title gets an underline that draws in from the left on hover (`.row-title`).
+- Arrows in links and buttons are **icons**, not typed characters (see section 7). Keep arrow characters out of editable copy.
+
+### 6.6 Work tiles (home)
+
+- Two columns, 4:3 panel, 3px radius.
+- The panel shows the company name in large Newsreader on a theme-aware tone: tinted `--t1` to `--t4`, solid ink, or solid accent, rotating in that order.
+- Below: the case-study title (serif 21px) on the left, the first tag in mono caps on the right, then up to two metrics.
+- Hover: the wordmark scales to 1.05 over 700ms, and a square paper chip with an up-right arrow rises in at the bottom right.
+
+### 6.7 Cards, chips and labels
+
+- `.card`: `--card` fill, hairline border, 4px radius. Use sparingly; prefer rows and rules.
+- `.pill`: mono caps chip, 24px tall, 2px radius, hairline inset. Used for tags on case studies.
+- `.eyebrow`: mono caps label above headings and in meta positions.
+- `EvidenceTag`: mono caps, 10.5px, `--faint`. Required under any company-level or engagement-reported number (see section 9).
+
+### 6.8 Marquee
+
+Company names in Newsreader 22px, muted, separated by faint middle dots, 42s per loop, edges faded with a mask, paused on hover. Reduced motion: becomes a static wrapped list.
+
+---
+
+## 7. Iconography
+
+All icons are **pixel icons** drawn on a small grid, defined in `src/components/ui/icons.tsx`. They match the mono labels and the cursor. Do not add icon libraries (no lucide, react-icons, heroicons and so on).
+
+- Rendered as one SVG path in `currentColor`, with `shape-rendering: crispEdges`. They inherit text colour.
+- Default size 12px, which is the height of a 9-row grid. Use 9–15px. Inside tags use 11px.
+- Decorative by default (`aria-hidden`). Pass `label` only when the icon is the only content of a control.
+- Available: `arrow-right`, `arrow-left`, `arrow-up`, `arrow-down`, `arrow-up-right`, `download`, `chevron-down`, `close`, `check`, `sun`, `moon`, `mail`, plus brand marks `x`, `linkedin`, `telegram`.
+- Meanings: `arrow-right` = go to an internal page; `arrow-up-right` = opens an external site; `arrow-left` = back; `arrow-up` = back to top; `download` = file download.
+- **To add an icon,** draw it in the `GRIDS` object as rows of `#` (filled) and `.` (empty), all rows the same width. Prefer 9×9 for UI glyphs and up to 11×11 for brand marks. Strokes are one cell thick. Check it at 3× zoom in both themes.
+- Icon containers are square (2–3px radius), never circles.
+
+---
+
+## 8. Motion
+
+| Use | Duration | Easing |
+| --- | --- | --- |
+| Hover lifts, tag tilt, cursor tilt | 220–260ms | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Tag arrival, footer letters, reveals | 550–900ms | `cubic-bezier(0.16, 1, 0.3, 1)` |
+| Colour and border changes | 150ms | ease |
+| Headline swap | 500ms | `cubic-bezier(.2, .7, .2, 1)` with blur-in |
+
+- Stagger lists by 40–90ms (tags 60ms, footer letters 45ms, work tiles 90ms).
+- Animate only `transform` and `opacity` (and `filter` for the headline blur). Never animate layout properties.
+- Scroll reveals use `Reveal` (fade + 10px rise, once).
+- Loops (marquee, headline swap) pause on hover or focus.
+- **Reduced motion is mandatory.** The global rule in `globals.css` turns off animations and transitions. Anything that starts hidden and animates in (like `.tag-in` or `.reveal`) must also be given its final visible state in the `prefers-reduced-motion` block.
+
+---
+
+## 9. Content rules
+
+These are non-negotiable and apply to design work as much as copy.
+
+- **Never invent** metrics, clients, logos, testimonials, quotes or team members. When a third-party component ships with demo data, replace it with real data from `src/content` or remove that part.
+- Company-level figures carry the "Company context" tag. Account figures for an engagement carry "Reported during engagement". Personal results carry no tag.
+- Placeholders such as `[XX.XX]` or `[ADD]` must never render on the site.
+- Sections with no real content are hidden, not filled (for example, testimonials stay hidden until real quotes exist).
+- All UI text lives in `src/content/copy.ts` and is editable in `/admin`. Don't hard-code new labels in components; add them to the copy file.
+- Social handles are placeholders until confirmed (`socialsConfirmed` in `src/content/site.ts`). Only X, LinkedIn and Telegram are shown.
+
+### Voice
+
+Short, concrete, outcome-first. British spelling. Headlines are full sentences with a full stop. No hype words ("revolutionary", "world-class"), no exclamation marks.
+
+---
+
+## 10. Accessibility and quality bar
+
+- WCAG AA contrast in both themes. `--faint` is for meta text only, never for body copy.
+- Visible focus everywhere: a 2px accent outline with a 3px offset.
+- Semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1` per page, alt text on images, `aria-label` on icon-only controls.
+- Everything works with a keyboard, including the MORE menu and tag groups.
+- Mobile first: check 375, 768, 1280 and 1440px. Nothing scrolls sideways.
+- No layout shift from fonts or animations.
+- Print: header, footer, cursor and decorative elements are hidden.
+
+---
+
+## 11. Do and don't
+
+| Do | Don't |
+| --- | --- |
+| Cream paper and warm near-black | Pure white or pure black backgrounds, grey dark mode |
+| One cobalt accent | Gradients, extra accent colours, neon |
+| Newsreader for headlines, Space Mono for labels | Bold serif, mixed display fonts, sans-serif headlines |
+| Square corners (2–4px) | Rounded-2xl cards, circular icon buttons |
+| Hairline rules between sections | Shadowed cards stacked everywhere |
+| Pixel icons from `icons.tsx` | Icon libraries, emoji as icons, typed arrow characters |
+| One standout interaction per area | Parallax, scroll-jacking, auto-playing video |
+| Real, sourced numbers with evidence tags | Mock stats, fake logos, made-up testimonials |
+| Copy in `copy.ts`, editable in `/admin` | Hard-coded strings in components |
+
+---
+
+## 12. Checklist before shipping a design change
+
+1. Uses tokens only, and works in light **and** dark mode.
+2. Typography uses the scale in section 4. Headlines end with a full stop; accent phrases are italic.
+3. Corners are 2–4px; separation is by hairline rules.
+4. Icons come from `icons.tsx`.
+5. Motion uses the durations and easings in section 8, and has a reduced-motion state.
+6. Checked at 375px and 1440px with no horizontal scroll.
+7. No invented content; numbers carry the right evidence tag.
+8. New text is in `copy.ts`.
+9. `npx tsc --noEmit` passes and the production build succeeds.
+
+---
+
+## 13. File map
+
+| What | Where |
+| --- | --- |
+| Tokens, component classes, motion | `src/app/globals.css` |
+| Fonts and theme bootstrap | `src/app/layout.tsx`, `src/fonts/` |
+| Header | `src/components/Nav.tsx` |
+| Footer | `src/components/Footer.tsx` |
+| Cursor | `src/components/Cursor.tsx` |
+| Icons | `src/components/ui/icons.tsx` |
+| Primary CTA | `src/components/ui/shiny-button.tsx` |
+| Page frame and headings | `src/components/Shell.tsx` |
+| Hero | `src/components/Hero.tsx` |
+| Reveal and count-up | `src/components/Motion.tsx` |
+| Progress bar, section dots, spotlight | `src/components/Polish.tsx` |
+| All UI text | `src/content/copy.ts` |
+| Visual inspiration | druv.design (cursor, tag header, footer), adapted, not copied |

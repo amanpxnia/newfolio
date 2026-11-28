@@ -5,7 +5,6 @@ import { profile, socials, heroWho, heroOutcome, workedWith, results, categories
 import { caseStudies, caseDepth } from "@/content/cases";
 import { allPosts } from "@/content/posts";
 import { industries, operatingAcross, capabilities, recurringProblems } from "@/content/industries";
-import { eras } from "@/content/roles";
 import { music, books, gear } from "@/content/more";
 
 export const defaults = {
@@ -17,7 +16,6 @@ export const defaults = {
   caseStudies,
   caseDepth,
   markets: { industries, operatingAcross, capabilities, recurringProblems },
-  timeline: eras,
   more: { music, books, gear },
 };
 
@@ -32,7 +30,6 @@ export const collections: { key: CollectionKey; label: string; hint: string; pag
   { key: "caseStudies", label: "Case studies", hint: "All case study pages and the Work grid.", pages: "Work" },
   { key: "caseDepth", label: "Case study depth", hint: "Model, mandate, milestones and results by category, per case study.", pages: "Work" },
   { key: "markets", label: "Markets & capabilities", hint: "Five markets, operating-across tags, capabilities, recurring problems.", pages: "Home, About" },
-  { key: "timeline", label: "Experience timeline", hint: "Eras and roles.", pages: "Experience" },
   { key: "profile", label: "Profile & socials", hint: "Bio, email, booking link and social handles.", pages: "All pages" },
   { key: "more", label: "Music, books & gear", hint: "The lists under More.", pages: "More" },
 ];

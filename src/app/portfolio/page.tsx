@@ -57,7 +57,6 @@ export default async function PortfolioPage() {
             </article>
           ))}
         </div>
-        <p className="mt-10 text-center text-[14px] text-faint">{t.datesNote} <Link href="/experience" className="tlink">{t.datesLink}</Link>.</p>
       </section>
     </Shell>
   );

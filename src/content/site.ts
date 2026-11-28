@@ -21,24 +21,18 @@ export const profile = {
 // and /verify will not list these as official accounts.
 export const socialsConfirmed = false;
 
-export type Social = { id: "linkedin" | "x" | "discord" | "youtube" | "instagram" | "telegram"; label: string; handle: string; url: string; short: string; blurb: string };
+export type Social = { id: "linkedin" | "x" | "telegram"; label: string; handle: string; url: string; short: string; blurb: string };
 export const socials: Social[] = [
   { id: "x", label: "X", handle: "@davedotsol", url: "https://x.com/davedotsol", short: "/x", blurb: "Growth threads and market takes." },
   { id: "linkedin", label: "LinkedIn", handle: "@davedotsol", url: "https://www.linkedin.com/in/davedotsol", short: "/in", blurb: "Career updates and case studies." },
-  { id: "discord", label: "Discord", handle: "davedotsol", url: "", short: "/d", blurb: "Community conversations." },
-  { id: "youtube", label: "YouTube", handle: "@davedotsol", url: "https://www.youtube.com/@davedotsol", short: "/yt", blurb: "Long-form breakdowns." },
-  { id: "instagram", label: "Instagram", handle: "@davedotsol", url: "https://www.instagram.com/davedotsol", short: "/ig", blurb: "Behind the work." },
   { id: "telegram", label: "Telegram", handle: "@davedotsol", url: "https://t.me/davedotsol", short: "", blurb: "Fastest direct line." },
 ];
 // Channel doors (PRD §12b): hero sub-line and CTA order per traffic source.
-export type Channel = "default" | "linkedin" | "x" | "discord" | "youtube" | "instagram";
+export type Channel = "default" | "linkedin" | "x";
 export const channelCopy: Record<Channel, { sub: string; primary: "hire" | "book" | "cv" | "work"; greet?: string }> = {
   default: { greet: "Aman Punia", sub: "I'm a growth & GTM operator for founders in Web3, AI, fintech and consumer tech. I build the distribution that turns attention into users, capital and category leadership, from a 45,000-person waitlist before launch to an L1 exchange listing.", primary: "work" },
   linkedin: { greet: "Aman Punia", sub: "Growth & GTM lead. Role-specific CVs for five markets and three seniority levels are one click away.", primary: "cv" },
   x: { greet: "Aman Punia", sub: "Distribution for crypto, AI and fintech: organic engines, KOL programmes, exchange launches and deposit funnels.", primary: "work" },
-  discord: { greet: "Aman Punia", sub: "Community-led growth, from 1.2M+ member communities to Discords that drive conversion.", primary: "work" },
-  youtube: { greet: "Aman Punia", sub: "The case studies and frameworks behind each launch are below.", primary: "work" },
-  instagram: { greet: "Aman Punia", sub: "Growth & GTM operator across Web3, AI, FinTech and gaming.", primary: "work" },
 };
 export const proof: { value: string; label: string; href: string; evidence: Evidence }[] = [
   { value: "45K+", label: "waitlist signups", href: "/work/unimarkets", evidence: "mine" },

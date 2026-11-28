@@ -7,7 +7,7 @@ import Rainbow from "@/components/Rainbow";
 
 export const metadata: Metadata = { title: "Links", description: "Aman Punia, all links." };
 
-// Link-in-bio page for Instagram, YouTube and Discord bios. Deliberately no nav/footer.
+// Link-in-bio page for social bios. Deliberately no nav/footer.
 export default async function LinksPage() {
   const { blog, copy, profile } = await getContent();
   const t = copy.links;

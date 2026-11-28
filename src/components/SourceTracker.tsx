@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-const SOURCES = ["linkedin", "x", "discord", "youtube", "instagram"];
+const SOURCES = ["linkedin", "x"];
 
 /** Remembers the first traffic source of the session (from ?utm_source) on any page. */
 export default function SourceTracker() {

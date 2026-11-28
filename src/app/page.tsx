@@ -18,7 +18,6 @@ const SECTIONS = [
   { id: "markets", label: "Markets" },
   { id: "framework", label: "Framework" },
   { id: "services", label: "Work together" },
-  { id: "experience", label: "Experience" },
   { id: "writing", label: "Writing" },
 ];
 
@@ -58,7 +57,6 @@ export default async function Home() {
   const { results, categories, featured: cases, pillars, framework, services, testimonials } = content.home;
   const { industries, operatingAcross } = content.markets;
   const posts = content.blog;
-  const roles = content.timeline.flatMap((e) => e.roles).filter((r) => r.dates).slice(0, 7);
   return (
     <>
       <ScrollProgress />
@@ -242,27 +240,6 @@ export default async function Home() {
             </div>
           </section>
         )}
-
-        {/* Experience: compact list, latest first */}
-        <section id="experience" className="section scroll-mt-10 border-t border-rule">
-          <div className="wrap grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-16">
-            <div>
-              <SecHead eyebrow={t.experienceEyebrow} title={t.experienceTitle} />
-              <Link href="/experience" className="tlink -mt-6 inline-block text-[15px]">{t.fullTimeline} <Icon name="arrow-right" /></Link>
-            </div>
-            <ul>
-              {roles.map((r) => (
-                <li key={r.company + r.role} className="row grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6" style={{ padding: "18px 0" }}>
-                  <span>
-                    <span className="row-title text-[17px] font-medium tracking-[-0.015em]">{r.company}</span>
-                    <span className="mt-0.5 block text-[14px] text-muted">{r.role}</span>
-                  </span>
-                  <span className="eyebrow text-faint">{r.dates ?? r.type}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
 
         {/* Writing */}
         <section id="writing" className="section scroll-mt-10 border-t border-rule">

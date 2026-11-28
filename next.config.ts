@@ -4,9 +4,6 @@ import type { NextConfig } from "next";
 const doors: [string, string][] = [
   ["/in", "linkedin"],
   ["/x", "x"],
-  ["/d", "discord"],
-  ["/yt", "youtube"],
-  ["/ig", "instagram"],
 ];
 
 const nextConfig: NextConfig = {
@@ -16,13 +13,14 @@ const nextConfig: NextConfig = {
       { source: "/industries", destination: "/#markets", permanent: true },
       { source: "/industries/:slug*", destination: "/#markets", permanent: true },
       { source: "/framework", destination: "/#framework", permanent: true },
+      // Career timeline removed (28 Nov 2026).
+      { source: "/experience", destination: "/about", permanent: false },
     ];
     // Old Web3 / FinTech CV links point at the merged Web3, DeFi & FinTech CVs.
     const cvs = ["web3-defi", "fintech"].map((m) => ({ source: `/cv/${m}-:rest`, destination: "/cv/web3-fintech-:rest", permanent: true }));
     return [...merged, ...cvs, ...doors.map(([source, ch]) => ({
       source,
-      // Instagram bio goes to the link-in-bio page; the rest land on the home page.
-      destination: `${ch === "instagram" ? "/links" : "/"}?utm_source=${ch}&utm_medium=social&utm_campaign=bio`,
+      destination: `/?utm_source=${ch}&utm_medium=social&utm_campaign=bio`,
       permanent: false,
     }))];
   },

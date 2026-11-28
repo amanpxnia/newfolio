@@ -12,7 +12,6 @@ export default async function AboutPage() {
   const t = content.copy.about;
   const { capabilities, industries, operatingAcross, recurringProblems } = content.markets;
   const six = t.revolves;
-  const chapters = t.chapters;
   return (
     <Shell>
       <PageHead eyebrow={t.eyebrow} title={<>{t.title} <span className="accent">{t.titleAccent}</span></>} />
@@ -95,19 +94,8 @@ export default async function AboutPage() {
           </div>
         </Block>
 
-        <Block label={t.careerLabel}>
-          <ol className="grid gap-7">
-            {chapters.map((c) => (
-              <li key={c.n} className="grid grid-cols-[40px_1fr] gap-2">
-                <span className="num pt-1 text-[13px] text-faint">{c.n}</span>
-                <div>
-                  <div className="h3">{c.name}</div>
-                  <p className="mt-1 text-[16px] text-muted">{c.body}{c.href && <> <Link href={c.href} className="tlink">{t.caseStudyLink} <Icon name="arrow-right" /></Link></>}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 text-[15px]"><Link href="/experience" className="tlink">{t.timelineLink}</Link> · <Link href="/portfolio" className="tlink">{t.portfolioLink}</Link> · <Link href="/cv" className="tlink">{t.cvLink}</Link></p>
+        <Block label={t.moreLabel}>
+          <p className="text-[15px]"><Link href="/portfolio" className="tlink">{t.portfolioLink}</Link> · <Link href="/cv" className="tlink">{t.cvLink}</Link></p>
         </Block>
 
         <Block label={t.elsewhereLabel}>

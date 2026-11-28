@@ -9,7 +9,7 @@ export function SocialIcon({ id, size = 18 }: { id: Social["id"]; size?: number 
   return name ? <Icon name={name} size={size} /> : null;
 }
 
-/** Copy-to-clipboard for platforms without a profile URL (Discord). */
+/** Copy-to-clipboard for platforms without a profile URL. */
 function useCopy() {
   const [copied, setCopied] = useState<string | null>(null);
   const copy = async (text: string) => {

@@ -21,9 +21,6 @@ const CHANNELS = [
   { name: "X", icon: "x" },
   { name: "LinkedIn", icon: "linkedin" },
   { name: "Telegram", icon: "telegram" },
-  { name: "Discord", icon: "discord" },
-  { name: "YouTube", icon: "youtube" },
-  { name: "Instagram", icon: "instagram" },
 ] satisfies { name: string; icon: IconName }[];
 
 export default function ContactBento({ names, engagements, quote }: ContactBentoProps) {
