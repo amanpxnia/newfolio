@@ -26,7 +26,7 @@ export const collections: { key: CollectionKey; label: string; hint: string; pag
   { key: "copy", label: "Site text", hint: "Every button, heading, label and empty state.", pages: "All pages" },
   { key: "hero", label: "Hero", hint: "Rotating headline halves and the companies marquee.", pages: "Home" },
   { key: "home", label: "Home sections", hint: "Results, featured case studies, principles, framework, services.", pages: "Home" },
-  { key: "blog", label: "Blog posts", hint: "Titles, summaries and full post bodies.", pages: "Writing" },
+  { key: "blog", label: "Blog posts", hint: "Write, edit, publish and delete posts, with image uploads to the CDN.", pages: "Writing" },
   { key: "caseStudies", label: "Case studies", hint: "All case study pages and the Work grid.", pages: "Work" },
   { key: "caseDepth", label: "Case study depth", hint: "Model, mandate, milestones and results by category, per case study.", pages: "Work" },
   { key: "markets", label: "Markets & capabilities", hint: "Five markets, operating-across tags, capabilities, recurring problems.", pages: "Home, About" },

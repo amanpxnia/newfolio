@@ -3,13 +3,14 @@ import { promises as fs } from "fs";
 import path from "path";
 
 // Real visitor counter (no fake numbers).
-// Deployed: set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN (free Upstash Redis) so the count persists.
+// Deployed: connect Upstash Redis (UPSTASH_REDIS_REST_* or Vercel's KV_REST_API_* names) so the count persists.
 // Local dev: falls back to a JSON file in .data/ (git-ignored).
 export const dynamic = "force-dynamic";
 
 const KEY = "site:visits";
 const FILE = path.join(process.cwd(), ".data", "visits.json");
-const { UPSTASH_REDIS_REST_URL: URL_, UPSTASH_REDIS_REST_TOKEN: TOKEN } = process.env;
+const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 
 async function redis(cmd: string): Promise<number> {
   const res = await fetch(`${URL_}/${cmd}/${KEY}`, { headers: { Authorization: `Bearer ${TOKEN}` }, cache: "no-store" });

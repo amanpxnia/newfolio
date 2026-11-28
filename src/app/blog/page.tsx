@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Shell, PageHead } from "@/components/Shell";
 import { getContent } from "@/lib/content";
+import { published } from "@/content/posts";
 
 export const metadata: Metadata = { title: "Writing", description: "Breakdowns on growth, GTM and distribution." };
 
 export default async function BlogIndex() {
-  const { blog: allPosts, copy } = await getContent();
+  const { blog, copy } = await getContent();
+  const allPosts = published(blog);
   const t = copy.blog;
   return (
     <Shell>

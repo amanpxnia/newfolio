@@ -17,7 +17,7 @@ export default async function AdminHome() {
         <p className="mt-1 text-[15px] text-muted">Pick a section. Changes go live as soon as you save. Reset brings back the original text.</p>
         {local && process.env.NODE_ENV === "production" && (
           <p className="mt-4 rounded-[10px] border border-rule bg-card p-3 text-[13.5px] text-muted">
-            Storage: local files. On Vercel these don&apos;t persist. Add UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.
+            Storage: local files. On Vercel these don&apos;t persist. Connect Upstash Redis to this project (Vercel → Storage).
           </p>
         )}
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">

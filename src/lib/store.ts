@@ -3,10 +3,11 @@ import { promises as fs } from "fs";
 import path from "path";
 
 // Key-value JSON store for admin edits.
-// Deployed: Upstash Redis (UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN) so edits survive deploys.
+// Deployed: Upstash Redis so edits survive deploys. Accepts either the Upstash names
+// (UPSTASH_REDIS_REST_URL/TOKEN) or the names Vercel's Upstash integration sets (KV_REST_API_URL/TOKEN).
 // Local dev: JSON files in .data/content/ (git-ignored).
-const URL_ = process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
+const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 const DIR = path.join(process.cwd(), ".data", "content");
 const PREFIX = "content:";
 

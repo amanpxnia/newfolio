@@ -3,12 +3,11 @@ import { revalidatePath } from "next/cache";
 import { storeDel, storeGet, storeSet } from "@/lib/store";
 import { overrideKey } from "@/lib/content";
 import { defaults, deepMerge, isCollection } from "@/content/registry";
-import { verifySession, SESSION_COOKIE } from "@/lib/session";
-import { cookies } from "next/headers";
+import { canEdit } from "@/lib/admin-auth";
 
 // Middleware already guards /api/admin; this re-checks so the route is safe on its own.
 async function authed() {
-  return verifySession((await cookies()).get(SESSION_COOKIE)?.value);
+  return canEdit();
 }
 
 type Ctx = { params: Promise<{ key: string }> };

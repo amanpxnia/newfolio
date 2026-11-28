@@ -9,6 +9,7 @@ import { getContent } from "@/lib/content";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import EvidenceTag from "@/components/EvidenceTag";
 import { Icon } from "@/components/ui/icons";
+import { published } from "@/content/posts";
 
 const SECTIONS = [
   { id: "results", label: "Results" },
@@ -56,7 +57,7 @@ export default async function Home() {
   const t = content.copy.home;
   const { results, categories, featured: cases, pillars, framework, services, testimonials } = content.home;
   const { industries, operatingAcross } = content.markets;
-  const posts = content.blog;
+  const posts = published(content.blog);
   return (
     <>
       <ScrollProgress />

@@ -44,3 +44,6 @@ next-env.d.ts
 .data/
 
 !.env.example
+
+# local image uploads (dev only; production uses Vercel Blob)
+/public/uploads/

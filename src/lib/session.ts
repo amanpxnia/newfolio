@@ -1,5 +1,6 @@
 // Signed admin session tokens (Web Crypto: works in middleware and API routes).
 // Token = "<expiryMs>.<hmac>" stored in an httpOnly cookie.
+export { ADMIN_AUTH_DISABLED } from "@/lib/admin-flag";
 export const SESSION_COOKIE = "admin_session";
 export const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 

@@ -1,7 +1,14 @@
 // Blog posts. Facts only from context/ (documented). Short, fun voice.
 // NOTE for Aman: these are first drafts written from your notes. Read them before you deploy.
 
-export type PostBlock = { p: string } | { h: string } | { list: string[] } | { quote: string };
+/** An image hosted on the CDN (Vercel Blob) or, in local dev, under /uploads. w/h prevent layout shift. */
+export type PostImage = { url: string; alt: string; w?: number; h?: number };
+export type PostBlock =
+  | { p: string }
+  | { h: string }
+  | { list: string[] }
+  | { quote: string }
+  | { img: string; alt: string; width?: number; height?: number; caption?: string };
 export type Post = {
   slug: string;
   title: string;
@@ -9,8 +16,13 @@ export type Post = {
   mins: number;
   summary: string;
   related?: string; // case study slug
+  cover?: PostImage;
+  draft?: boolean; // drafts are hidden from the public site
   body: PostBlock[];
 };
+
+/** Posts visitors may see. */
+export const published = (posts: Post[]) => posts.filter((p) => !p.draft);
 
 export const allPosts: Post[] = [
   {

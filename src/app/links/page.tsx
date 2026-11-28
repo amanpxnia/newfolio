@@ -4,12 +4,14 @@ import { getContent } from "@/lib/content";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { SocialRow } from "@/components/Socials";
 import Rainbow from "@/components/Rainbow";
+import { published } from "@/content/posts";
 
 export const metadata: Metadata = { title: "Links", description: "Aman Punia, all links." };
 
 // Link-in-bio page for social bios. Deliberately no nav/footer.
 export default async function LinksPage() {
-  const { blog, copy, profile } = await getContent();
+  const { blog: all, copy, profile } = await getContent();
+  const blog = published(all);
   const t = copy.links;
   const latest = blog[0];
   const links = [
