@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import HomeLink from "@/components/HomeLink";
 import { CountUp, Reveal } from "@/components/Motion";
 import { ScrollProgress, Spotlight } from "@/components/Polish";
 import { caseStudies as defaultCases } from "@/content/cases";
@@ -56,7 +55,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <>
       <ScrollProgress />
       <Spotlight />
-      <Nav />
+      <HomeLink />
       <main>
         <article className="wrap pb-10 pt-14 md:pt-20">
           <Link href="/work" className="eyebrow transition-colors hover:text-ink"><Icon name="arrow-left" className="mr-2" />{t.back}</Link>
@@ -168,7 +167,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </section>
         <LeadBlock />
       </main>
-      <Footer />
     </>
   );
 }

@@ -28,7 +28,7 @@ Three words to test every change against: **quiet, precise, tactile.**
 1. The custom arrow cursor (tilts and turns blue over links, bursts on click).
 2. The coloured paper-tag header, where the other tags step back while one is hovered.
 3. The giant serif name along the bottom of the footer, with letters rising in.
-4. The rotating hero headline with its blue italic outcome.
+4. The rotating hero headline with its blue italic outcome, always exactly two lines ("I help …" / the outcome). Its size scales with the container (`.hero-h1`, `--chars` = longest possible line), so it gets small on phones rather than wrapping.
 
 Do not add a fifth "wow" moment without removing one. One great moment beats ten average ones.
 
@@ -154,6 +154,8 @@ Keep to these steps. Don't invent in-between sizes.
 
 ### 6.1 Header (`src/components/Nav.tsx`)
 
+- **Home page only.** Inner pages have no header or footer; they show just the plain home icon at the top left (`src/components/HomeLink.tsx`).
+
 - Three zones: the pixel `home` icon on the left (plain, in the theme's ink colour, accent on hover), the tag row centred, the theme toggle on the right. No name or logo in the header.
 - Tags: WORK, WRITING, ABOUT, MORE ▾, CONTACT, in that order, coloured `--t1` to `--t5`.
 - Tags drop in one by one on load (60ms stagger). The current page's tag gets an ink outline (`aria-current="page"`).
@@ -172,6 +174,8 @@ The site's signature control. Use it for navigation, social links and anything t
 - `.tag-dark` inverts it (ink fill, paper text) for secondary groups like footer socials.
 
 ### 6.3 Footer (`src/components/Footer.tsx`)
+
+- **Home page only**, like the header.
 
 - Tall and quiet. Serif closing line ("Let's build distribution *people remember.*") with the accent phrase italic and blue.
 - Dark social tags (X, LinkedIn, Telegram, plus Email when set) and an orange Contact tag.
@@ -212,7 +216,11 @@ The home page no longer shows case-study tiles (removed 29 Nov 2026). If tiles c
 - `.eyebrow`: mono caps label above headings and in meta positions.
 - `EvidenceTag`: mono caps, 10.5px, `--faint`. Required under any company-level or engagement-reported number (see section 9).
 
-### 6.8 Marquee
+### 6.8 Contact page
+
+Only the bento grid (`ContactBento`). Its button is a `.tag` in `--t5`, opening email when `profile.email` is set, otherwise Telegram, otherwise `/socials`. The contact form is not used.
+
+### 6.9 Marquee
 
 Company names in Newsreader 22px, muted, separated by faint middle dots, 42s per loop, edges faded with a mask, paused on hover. Reduced motion: becomes a static wrapped list.
 

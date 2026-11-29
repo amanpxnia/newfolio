@@ -7,6 +7,7 @@ export type ContactBentoProps = {
   names: string[];
   engagements: number;
   quote: string;
+  ctaHref: string;
 };
 
 const POSITIONS: [number, number][] = [[1, 2], [2, 1], [2, 3], [3, 2], [1, 0], [1, 4], [3, 0], [3, 4]];
@@ -23,7 +24,7 @@ const CHANNELS = [
   { name: "Telegram", icon: "telegram" },
 ] satisfies { name: string; icon: IconName }[];
 
-export default function ContactBento({ names, engagements, quote }: ContactBentoProps) {
+export default function ContactBento({ names, engagements, quote, ctaHref }: ContactBentoProps) {
   const tiles: GridTile[] = POSITIONS.slice(0, Math.min(POSITIONS.length, names.length)).map(([row, col], i) => ({ id: i, row, col, name: names[i], mark: mark(names[i]) }));
   const chip = (n: string) => (
     <span className="grid h-5 min-w-5 place-items-center rounded-[2px] bg-[var(--accent-soft)] px-1 font-mono text-[9px] font-semibold text-accent">{mark(n).slice(0, 2)}</span>
@@ -34,7 +35,7 @@ export default function ContactBento({ names, engagements, quote }: ContactBento
     <AgencyBentoGrid
       teamTitle="Teams I've worked with"
       ctaText="Send a note"
-      ctaHref="#contact-form"
+      ctaHref={ctaHref}
       tiles={tiles}
       statValue={engagements}
       statLabel="Engagements documented"

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import HomeLink from "@/components/HomeLink";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { getContent } from "@/lib/content";
 import { Icon } from "@/components/ui/icons";
@@ -12,7 +11,7 @@ export default async function Pending({ params }: { params: Promise<{ slug: stri
   const { copy } = await getContent();
   return (
     <>
-      <Nav />
+      <HomeLink />
       <main className="wrap py-28 md:py-44">
         <div className="eyebrow">{path}</div>
         <h1 className="h2 mt-4 max-w-[16ch]">{copy.pending.title}</h1>
@@ -22,7 +21,6 @@ export default async function Pending({ params }: { params: Promise<{ slug: stri
           <Link href="/" className="btn btn-ghost">{copy.common.backHome}</Link>
         </div>
       </main>
-      <Footer />
     </>
   );
 }

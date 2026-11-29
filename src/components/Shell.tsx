@@ -1,20 +1,18 @@
 import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import HomeLink from "@/components/HomeLink";
 import { ScrollProgress, Spotlight } from "@/components/Polish";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { getContent } from "@/lib/content";
 import { Icon } from "@/components/ui/icons";
 
-/** Common page frame: progress bar, cursor spotlight, nav, footer. */
+/** Inner-page frame: progress bar, card spotlight and a home link. No header or footer (home page only). */
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <ScrollProgress />
       <Spotlight />
-      <Nav />
+      <HomeLink />
       <main>{children}</main>
-      <Footer />
     </>
   );
 }

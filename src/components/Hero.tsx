@@ -35,6 +35,8 @@ export default function Hero() {
   const heroOutcome = hero.outcome.length ? hero.outcome : [""];
   const NAMES = hero.workedWith.flatMap((g) => g.names);
   const { combo, setPaused } = useRandomCombo(heroWho.length, heroOutcome.length);
+  // Characters in the longest line any combination can produce (sizes the type).
+  const longest = Math.max(...heroWho.map((w) => `${t.prefix} ${w}`.length), ...heroOutcome.map((o) => o.length), 12);
 
   return (
     <section className="overflow-x-clip pb-16 pt-14 md:pb-24 md:pt-28">
@@ -45,12 +47,20 @@ export default function Hero() {
           <span className="text-faint" aria-hidden>/</span>
           <span>{t.role}</span>
         </p>
-        <h1 className="h1 swap-h1 max-w-[15ch]" aria-label={`${t.prefix} ${heroWho[0]} ${heroOutcome[0]}`}>
-          <span aria-hidden>
-            {t.prefix} <span key={`w${combo.k}`} className="swap">{heroWho[combo.w % heroWho.length]}</span>{" "}
-            <span key={`o${combo.k}`} className="swap accent" style={{ animationDelay: "90ms" }}>{heroOutcome[combo.o % heroOutcome.length]}</span>
-          </span>
-        </h1>
+        {/* Always two lines: "I help <who>" / "<outcome>". Font size scales with the container
+            so the longest phrase that can rotate in still fits on one line. */}
+        <div className="hero-fit" style={{ ["--chars" as string]: longest }}>
+          <h1 className="h1 hero-h1" aria-label={`${t.prefix} ${heroWho[0]} ${heroOutcome[0]}`}>
+            <span aria-hidden>
+              <span className="block whitespace-nowrap">
+                {t.prefix} <span key={`w${combo.k}`} className="swap">{heroWho[combo.w % heroWho.length]}</span>
+              </span>
+              <span className="block whitespace-nowrap">
+                <span key={`o${combo.k}`} className="swap accent" style={{ animationDelay: "90ms" }}>{heroOutcome[combo.o % heroOutcome.length]}</span>
+              </span>
+            </span>
+          </h1>
+        </div>
       </div>
 
       <div className="wrap mt-16 flex items-center gap-4 md:mt-20">

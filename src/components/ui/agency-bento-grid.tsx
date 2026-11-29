@@ -114,7 +114,6 @@ export function AgencyBentoGrid({
     visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const } },
   };
 
-  const CtaTag = ctaHref ? motion.a : motion.button;
 
   return (
     <section className={cn("flex w-full items-center justify-center rounded-[28px] bg-card p-3.5 antialiased md:p-4", className)}>
@@ -184,23 +183,20 @@ export function AgencyBentoGrid({
 
           <div className="relative z-30 p-6 pt-1">
             <h3 className="mb-3.5 text-[15px] font-medium tracking-[-0.015em]">{teamTitle}</h3>
-            <CtaTag
-              {...(ctaHref ? { href: ctaHref } : { type: "button" as const, onClick: onCtaClick })}
-              whileHover="hover"
-              whileTap="tap"
-              variants={{ hover: { scale: 1.02, y: -1 }, tap: { scale: 0.97, y: 0 } }}
-              transition={{ type: "spring", stiffness: 400, damping: 22 }}
-              className="relative inline-flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-[12px] bg-ink py-1.5 pl-1.5 pr-4 text-[12.5px] font-medium tracking-[-0.01em] text-[var(--paper)] shadow-[0_1px_2px_rgba(0,0,0,0.2),0_6px_16px_-4px_rgba(0,0,0,0.25)]"
-            >
-              <motion.span
-                variants={{ hover: { rotate: 45, scale: 1.06 }, tap: { scale: 0.92 } }}
-                transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                className="flex h-6 w-6 items-center justify-center rounded-[2px] bg-[var(--accent)] text-[var(--accent-ink)]"
+            {ctaHref ? (
+              <a
+                href={ctaHref}
+                {...(/^https?:/.test(ctaHref) ? { target: "_blank", rel: "noopener" } : {})}
+                className="tag"
+                style={{ ["--tag-bg" as string]: "var(--t5)" }}
               >
-                <Icon name="arrow-up-right" size={11} />
-              </motion.span>
-              <span className="pr-0.5">{ctaText}</span>
-            </CtaTag>
+                {ctaText} <Icon name="arrow-up-right" size={11} />
+              </a>
+            ) : (
+              <button type="button" onClick={onCtaClick} className="tag" style={{ ["--tag-bg" as string]: "var(--t5)" }}>
+                {ctaText} <Icon name="arrow-right" size={11} />
+              </button>
+            )}
           </div>
         </motion.div>
 

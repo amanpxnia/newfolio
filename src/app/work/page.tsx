@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import HomeLink from "@/components/HomeLink";
 import WorkGrid from "@/components/WorkGrid";
 import { getContent } from "@/lib/content";
 import { ScrollProgress, Spotlight } from "@/components/Polish";
@@ -17,7 +16,7 @@ export default async function WorkPage() {
     <>
       <ScrollProgress />
       <Spotlight />
-      <Nav />
+      <HomeLink />
       <main className="wrap pb-28 pt-16 md:pt-24">
         <div className="eyebrow">{t.eyebrow}</div>
         <h1 className="h2 mt-4" style={{ fontSize: "clamp(40px, 6.5vw, 76px)", lineHeight: 1.02 }}>{t.title}</h1>
@@ -26,7 +25,6 @@ export default async function WorkPage() {
           <WorkGrid caseStudies={caseStudies} allLabel={t.filterAll} inProgress={copy.common.inProgress} />
         </div>
       </main>
-      <Footer />
     </>
   );
 }
