@@ -6,6 +6,7 @@ import { getContent } from "@/lib/content";
 import { ContentProvider } from "@/components/ContentProvider";
 import SourceTracker from "@/components/SourceTracker";
 import Cursor from "@/components/Cursor";
+import SiteAnalytics from "@/components/SiteAnalytics";
 
 // Fonts are self-hosted (src/fonts) so builds never depend on reaching Google Fonts.
 const figtree = localFont({ src: "../fonts/figtree-latin-wght-normal.woff2", variable: "--font-figtree", weight: "300 900", display: "swap", fallback: ["system-ui", "sans-serif"], adjustFontFallback: false });
@@ -71,7 +72,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ))}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className={`${figtree.variable} ${newsreader.variable} ${spaceMono.variable}`}><SourceTracker /><Cursor /><ContentProvider value={{ copy: content.copy, profile: content.profile, hero: content.hero }}>{children}</ContentProvider></body>
+      <body className={`${figtree.variable} ${newsreader.variable} ${spaceMono.variable}`}><SourceTracker /><Cursor /><ContentProvider value={{ copy: content.copy, profile: content.profile, hero: content.hero }}>{children}</ContentProvider><SiteAnalytics /></body>
     </html>
   );
 }

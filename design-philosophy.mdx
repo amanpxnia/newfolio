@@ -154,7 +154,7 @@ Keep to these steps. Don't invent in-between sizes.
 
 ### 6.1 Header (`src/components/Nav.tsx`)
 
-- Three zones: a square ink home tag with the pixel `home` icon on the left, the tag row centred, the theme toggle on the right. No name or logo in the header.
+- Three zones: the pixel `home` icon on the left (plain, in the theme's ink colour, accent on hover), the tag row centred, the theme toggle on the right. No name or logo in the header.
 - Tags: WORK, WRITING, ABOUT, MORE ▾, CONTACT, in that order, coloured `--t1` to `--t5`.
 - Tags drop in one by one on load (60ms stagger). The current page's tag gets an ink outline (`aria-current="page"`).
 - Sticky. Transparent at the top, then paper at 82% opacity with a 12px blur and a bottom hairline once scrolled.
@@ -195,7 +195,10 @@ The site's signature control. Use it for navigation, social links and anything t
 - **List rows:** the title gets an underline that draws in from the left on hover (`.row-title`).
 - Arrows in links and buttons are **icons**, not typed characters (see section 7). Keep arrow characters out of editable copy.
 
-### 6.6 Work tiles (home)
+### 6.6 Work tiles (not currently on the site)
+
+The home page no longer shows case-study tiles (removed 29 Nov 2026). If tiles come back, use this spec.
+
 
 - Two columns, 4:3 panel, 3px radius.
 - The panel shows the company name in large Newsreader on a theme-aware tone: tinted `--t1` to `--t4`, solid ink, or solid accent, rotating in that order.

@@ -8,11 +8,12 @@ const doors: [string, string][] = [
 
 const nextConfig: NextConfig = {
   async redirects() {
-    // Industries and Framework pages were removed (24 Nov 2026): send old links to the matching home sections.
+    // Industries and Framework pages were removed (24 Nov 2026). Their home sections went too (29 Nov 2026),
+    // so markets go to About (which lists them) and the framework goes home.
     const merged = [
-      { source: "/industries", destination: "/#markets", permanent: true },
-      { source: "/industries/:slug*", destination: "/#markets", permanent: true },
-      { source: "/framework", destination: "/#framework", permanent: true },
+      { source: "/industries", destination: "/about", permanent: true },
+      { source: "/industries/:slug*", destination: "/about", permanent: true },
+      { source: "/framework", destination: "/", permanent: true },
       // Career timeline removed (28 Nov 2026).
       { source: "/experience", destination: "/about", permanent: false },
     ];

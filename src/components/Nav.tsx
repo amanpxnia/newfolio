@@ -123,7 +123,7 @@ export default function Nav() {
           aria-label={t.home}
           title={t.home}
           aria-current={pathname === "/" ? "page" : undefined}
-          className="tag tag-dark justify-self-start !w-[30px] !h-[30px] justify-center !px-0"
+          className="grid h-8 w-8 place-items-center justify-self-start rounded-[2px] text-ink transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-accent"
         >
           <Icon name="home" size={13} />
         </Link>
