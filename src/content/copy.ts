@@ -64,7 +64,7 @@ export const copy = {
     lessonBody: "Creator spend measured on views returned roughly $4K in deposits. Re-scoring creators on deposits fixed the allocation.",
     lessonCta: "Read the breakdown",
     operateEyebrow: "How I operate",
-    operateTitle: "Three operating principles.",
+    operateTitle: "Three rules I don't break.",
     marketsEyebrow: "Markets",
     marketsTitle: "Five markets I operate in.",
     marketsSub: "Five specialisations under one growth & GTM positioning.",

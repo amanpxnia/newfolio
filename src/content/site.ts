@@ -48,9 +48,9 @@ export const workedWith: { market: string; names: string[] }[] = [
 ];
 
 export const pillars = [
-  { title: "I build distribution.", body: "Communities, creators and content systems that keep compounding after launch." },
-  { title: "I measure outcomes.", body: "TVL, deposits, CAC and retention. Not vanity metrics." },
-  { title: "I work close to founders.", body: "From positioning to launch to iteration, end to end." },
+  { title: "Distribution wins.", body: "The best product nobody hears about loses. I build the engine that gets it heard and keeps it heard." },
+  { title: "Results or nothing.", body: "If it doesn't move users, revenue or retention, it doesn't count. Vanity metrics get cut." },
+  { title: "I own it.", body: "I work like it's my company. Strategy, launch and scale, end to end." },
 ];
 export type Score = { label: string; value: string; evidence: Evidence };
 export const cases: {

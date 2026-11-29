@@ -208,6 +208,11 @@ html[data-cursor="on"] input, html[data-cursor="on"] textarea, html[data-cursor=
   @keyframes rainbow-flow { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
 
   /* Hero headline swaps */
+  /* Companies-by-year: the arrow nudges gently, then jumps forward on hover */
+  .journey-arrow { display: inline-block; animation: journey-nudge 1.8s cubic-bezier(0.22,1,0.36,1) infinite; }
+  .journey-link:hover .journey-arrow, .journey-link:focus-visible .journey-arrow { animation: none; transform: translateX(4px); transition: transform .3s cubic-bezier(0.16,1,0.3,1); }
+  @keyframes journey-nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(3px); } }
+
   /* Hero headline: exactly two lines at every width. --chars = longest possible line;
      0.36em ≈ Newsreader's measured average glyph width at this tracking, plus a small margin. */
   .hero-fit { container-type: inline-size; }

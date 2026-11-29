@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useContent } from "@/components/ContentProvider";
+import Journey from "@/components/Journey";
 
 
 /**
@@ -33,7 +34,6 @@ export default function Hero() {
   const t = copy.hero;
   const heroWho = hero.who.length ? hero.who : [""];
   const heroOutcome = hero.outcome.length ? hero.outcome : [""];
-  const NAMES = hero.workedWith.flatMap((g) => g.names);
   const { combo, setPaused } = useRandomCombo(heroWho.length, heroOutcome.length);
   // Characters in the longest line any combination can produce (sizes the type).
   const longest = Math.max(...heroWho.map((w) => `${t.prefix} ${w}`.length), ...heroOutcome.map((o) => o.length), 12);
@@ -63,18 +63,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="wrap mt-16 flex items-center gap-4 md:mt-20">
-        <p className="eyebrow shrink-0 text-faint">{t.workedWith}</p>
-        <span className="h-px flex-1 bg-[var(--rule)]" aria-hidden />
-      </div>
-      <div className="marquee mx-auto mt-5 w-full md:w-[80%]" aria-label="Companies worked with">
-        <div className="marquee-track">
-          {NAMES.map((n) => <span key={n} className="marquee-item">{n}</span>)}
-          <span aria-hidden="true" className="contents">
-            {NAMES.map((n) => <span key={`dup-${n}`} className="marquee-item">{n}</span>)}
-          </span>
-        </div>
-      </div>
+      <Journey title={t.workedWith} />
     </section>
   );
 }

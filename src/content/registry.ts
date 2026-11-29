@@ -1,6 +1,7 @@
 // Everything editable in /admin. Each collection's default comes from the content files;
 // an admin save stores an override that replaces it (objects deep-merge so new fields still show).
 import { copy } from "@/content/copy";
+import { journey } from "@/content/journey";
 import { profile, socials, heroWho, heroOutcome, workedWith, results, categories, cases, pillars, framework, services, proof, testimonials } from "@/content/site";
 import { caseStudies, caseDepth } from "@/content/cases";
 import { allPosts } from "@/content/posts";
@@ -10,7 +11,7 @@ import { music, books, gear } from "@/content/more";
 export const defaults = {
   copy,
   profile: { profile, socials },
-  hero: { who: heroWho, outcome: heroOutcome, workedWith },
+  hero: { who: heroWho, outcome: heroOutcome, workedWith, journey },
   home: { results, categories, featured: cases, pillars, framework, services, proof, testimonials },
   blog: allPosts,
   caseStudies,
@@ -24,7 +25,7 @@ export type CollectionKey = keyof Content;
 
 export const collections: { key: CollectionKey; label: string; hint: string; pages: string }[] = [
   { key: "copy", label: "Site text", hint: "Every button, heading, label and empty state.", pages: "All pages" },
-  { key: "hero", label: "Hero", hint: "Rotating headline halves and the companies marquee.", pages: "Home" },
+  { key: "hero", label: "Hero", hint: "Rotating headline halves and the companies-by-year list (name, year, link)", pages: "Home" },
   { key: "home", label: "Home sections", hint: "Results, featured case studies, principles, framework, services.", pages: "Home" },
   { key: "blog", label: "Blog posts", hint: "Write, edit, publish and delete posts, with image uploads to the CDN.", pages: "Writing" },
   { key: "caseStudies", label: "Case studies", hint: "All case study pages and the Work grid.", pages: "Work" },

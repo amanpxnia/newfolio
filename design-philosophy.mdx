@@ -220,9 +220,9 @@ The home page no longer shows case-study tiles (removed 29 Nov 2026). If tiles c
 
 Only the bento grid (`ContactBento`). Its button is a `.tag` in `--t5`, opening email when `profile.email` is set, otherwise Telegram, otherwise `/socials`. The contact form is not used.
 
-### 6.9 Marquee
+### 6.9 Companies by year (home)
 
-Company names in Newsreader 22px, muted, separated by faint middle dots, 42s per loop, edges faded with a mask, paused on hover. Reduced motion: becomes a static wrapped list.
+Replaces the old marquee. Newest year first, from 2018. Each year is a hairline row: the year in Newsreader on the left, companies wrapping on the right. A company is a 22px accent-soft monogram square, its name, then (when it has a link) a pixel arrow that nudges gently and the domain in mono. On hover the arrow jumps forward and the domain turns accent. Companies without a link show name only. Data: `src/content/journey.ts`, editable in /admin → Hero → Journey; `year: 0` hides an entry.
 
 ---
 
