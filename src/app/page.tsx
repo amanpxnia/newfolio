@@ -2,21 +2,13 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
-import { ScrollProgress, Spotlight } from "@/components/Polish";
+import { Spotlight } from "@/components/Polish";
 import { getContent } from "@/lib/content";
+import NumberCube from "@/components/NumberCube";
 
 // Landing page: hero, how I operate, then the footer.
 // Removed 29 Nov 2026: results, selected work, the lesson, markets, framework,
 // ways to work and writing. Their content is still in src/content and /admin.
-
-function SecHead({ eyebrow, title }: { eyebrow: string; title: React.ReactNode }) {
-  return (
-    <div className="sec-head">
-      <span className="eyebrow">{eyebrow}</span>
-      <h2 className="h2">{title}</h2>
-    </div>
-  );
-}
 
 export default async function Home() {
   const content = await getContent();
@@ -24,22 +16,24 @@ export default async function Home() {
   const { pillars, testimonials } = content.home;
   return (
     <>
-      <ScrollProgress />
       <Spotlight />
       <Nav />
       <main>
         <Hero />
 
-        {/* How I operate */}
-        <section id="operate" className="section scroll-mt-10 border-t border-rule">
+        {/* How I operate — compact, with 3D number cubes */}
+        <section id="operate" className="scroll-mt-10 pt-[var(--s-section)]">
           <div className="wrap">
-            <SecHead eyebrow={t.operateEyebrow} title={t.operateTitle} />
-            <div className="grid gap-12 md:grid-cols-3 md:gap-10">
+            <p className="eyebrow">{t.operateEyebrow}</p>
+            <h2 className="serif mt-[var(--s-label)] text-[clamp(24px,2.8vw,32px)] leading-[1.08] tracking-[-0.03em]">{t.operateTitle}</h2>
+            <div className="mt-[var(--s-inner)] grid gap-[var(--s-inner)] sm:grid-cols-3">
               {pillars.map((p, i) => (
                 <Reveal key={p.title} delay={i * 80}>
-                  <div className="num mb-5 text-[13px] text-faint">0{i + 1}</div>
-                  <h3 className="h3">{p.title}</h3>
-                  <p className="mt-3 text-[15px] text-muted">{p.body}</p>
+                  <div className="group">
+                    <NumberCube n={i + 1} />
+                    <h3 className="mt-4 text-[15px] font-semibold leading-snug tracking-[-0.015em]">{p.title}</h3>
+                    <p className="mt-1.5 max-w-[42ch] text-[13.5px] leading-relaxed text-muted">{p.body}</p>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -48,7 +42,7 @@ export default async function Home() {
 
         {/* Testimonials — hidden until real quotes exist */}
         {testimonials.length > 0 && (
-          <section className="section border-t border-rule">
+          <section className="section">
             <div className="wrap grid gap-12 md:grid-cols-2">
               {testimonials.map((q) => (
                 <figure key={q.name}>

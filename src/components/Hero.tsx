@@ -39,9 +39,9 @@ export default function Hero() {
   const longest = Math.max(...heroWho.map((w) => `${t.prefix} ${w}`.length), ...heroOutcome.map((o) => o.length), 12);
 
   return (
-    <section className="overflow-x-clip pb-16 pt-14 md:pb-24 md:pt-28">
+    <section className="overflow-x-clip pt-[var(--s-section)]">
       <div className="wrap relative isolate" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-        <p className="eyebrow mb-8 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 md:mb-10">
+        <p className="eyebrow mb-[var(--s-label)] flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <span className="dot" aria-hidden />
           <span className="text-ink">{t.name || profile.profile.name}</span>
           <span className="text-faint" aria-hidden>/</span>

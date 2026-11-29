@@ -73,7 +73,7 @@ function MoreMenu({ color, delay }: { color: string; delay: number }) {
         <Icon name="chevron-down" size={9} style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
       </button>
       <div className="absolute left-0 top-full h-3 w-full" aria-hidden />
-      <div role="menu" className="more-menu absolute left-1/2 top-[calc(100%+10px)] w-60 -translate-x-1/2 rounded-[4px] border border-rule p-1.5" data-open={open ? "true" : undefined}>
+      <div role="menu" className="more-menu absolute left-1/2 top-[calc(100%+10px)] w-60 -translate-x-1/2 rounded-[4px] p-1.5" data-open={open ? "true" : undefined}>
         {more.map((m) => (
           <Link key={m.href} href={m.href} role="menuitem" onClick={() => setOpen(false)} className="block rounded-[2px] px-3 py-2.5 transition-colors hover:bg-[var(--card)]">
             <span className="block font-[family-name:var(--font-space-mono)] text-[13px] uppercase tracking-[-0.01em]">{m.label}</span>
@@ -109,12 +109,11 @@ export default function Nav() {
 
   return (
     <header
-      className="sticky top-0 z-40 transition-[background-color,border-color] duration-300"
+      className="sticky top-0 z-40 transition-[background-color] duration-300"
       style={{
         background: scrolled ? "color-mix(in srgb, var(--paper) 82%, transparent)" : "transparent",
         backdropFilter: scrolled ? "blur(12px)" : "none",
         WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
-        borderBottom: `1px solid ${scrolled ? "var(--rule)" : "transparent"}`,
       }}
     >
       <div className="wrap grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 py-3.5 md:grid-cols-[1fr_auto_1fr] md:py-5">

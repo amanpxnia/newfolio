@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icons";
+import { scrollToTop } from "@/components/SmoothScroll";
 
 /** 2px cobalt bar that fills as the page scrolls. */
 export function ScrollProgress() {
@@ -80,7 +81,7 @@ export function SectionDots({ sections }: { sections: { id: string; label: strin
       <button
         className="to-top hidden sm:grid"
         aria-label="Back to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={scrollToTop}
         style={{ opacity: showTop ? 1 : 0, pointerEvents: showTop ? "auto" : "none", transform: showTop ? "none" : "translateY(8px)" }}
       >
         <Icon name="arrow-up" size={11} />

@@ -2,6 +2,10 @@
 
 /* ───────────── Minimal Founder — design tokens ───────────── */
 :root {
+  /* Landing-page spacing scale: one value per kind of gap */
+  --s-section: clamp(64px, 8vw, 112px); /* between blocks */
+  --s-inner: 32px;                      /* heading → its content */
+  --s-label: 16px;                      /* eyebrow label → what it labels */
   --paper: #fffef8;
   --ink: #111110;
   --muted: #5f5d57;
@@ -68,6 +72,7 @@ html[data-cursor="on"] input, html[data-cursor="on"] textarea, html[data-cursor=
 @layer base {
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  html.lenis { scroll-behavior: auto; }
   body {
     background: var(--paper);
     color: var(--ink);
@@ -208,10 +213,37 @@ html[data-cursor="on"] input, html[data-cursor="on"] textarea, html[data-cursor=
   @keyframes rainbow-flow { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
 
   /* Hero headline swaps */
-  /* Companies-by-year: the arrow nudges gently, then jumps forward on hover */
-  .journey-arrow { display: inline-block; animation: journey-nudge 1.8s cubic-bezier(0.22,1,0.36,1) infinite; }
-  .journey-link:hover .journey-arrow, .journey-link:focus-visible .journey-arrow { animation: none; transform: translateX(4px); transition: transform .3s cubic-bezier(0.16,1,0.3,1); }
-  @keyframes journey-nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(3px); } }
+  /* 3D number cubes (How I operate) */
+  .cube-scene { --s: 40px; width: var(--s); height: var(--s); perspective: 420px; margin: 6px 0 0 4px; }
+  .cube {
+    position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+    transform: rotateX(-24deg) rotateY(-38deg);
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .cube, .group:focus-within .cube { transform: rotateX(-24deg) rotateY(322deg); }
+  .cube-face {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: var(--font-space-mono), ui-monospace, monospace; font-size: 13px; font-weight: 700; letter-spacing: -0.02em;
+    color: var(--tag-ink); background: var(--cube-c);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tag-ink) 14%, transparent), inset 0 0 5px rgb(255 255 255 / .6);
+    backface-visibility: hidden;
+  }
+  .cube-front  { transform: translateZ(calc(var(--s) / 2)); }
+  .cube-back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+  .cube-right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); background: color-mix(in srgb, var(--cube-c) 78%, var(--tag-ink)); }
+  .cube-left   { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); background: color-mix(in srgb, var(--cube-c) 78%, var(--tag-ink)); }
+  .cube-top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); background: color-mix(in srgb, var(--cube-c) 55%, #fff); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); background: color-mix(in srgb, var(--cube-c) 70%, var(--tag-ink)); }
+
+  /* Companies-by-year: the arrow is still until clicked, then flies out up-right and drops back in */
+  .journey-arrow { display: inline-block; }
+  .journey-arrow[data-launch="true"] { animation: journey-launch .55s cubic-bezier(0.16,1,0.3,1); }
+  @keyframes journey-launch {
+    0% { transform: translate(0, 0); opacity: 1; }
+    45% { transform: translate(6px, -6px); opacity: 0; }
+    46% { transform: translate(-4px, 4px); opacity: 0; }
+    100% { transform: translate(0, 0); opacity: 1; }
+  }
 
   /* Hero headline: exactly two lines at every width. --chars = longest possible line;
      0.36em ≈ Newsreader's measured average glyph width at this tracking, plus a small margin. */

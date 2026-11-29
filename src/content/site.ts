@@ -148,12 +148,12 @@ export const heroWho: string[] = [
   "startups",
 ];
 export const heroOutcome: string[] = [
-  "to acquire users profitably.",
-  "to raise capital and scale deposits.",
-  "to build trust and authority.",
-  "to own their category.",
-  "to scale marketing budget profitably.",
-  "to create a narrative that wins.",
+  "acquire users profitably.",
+  "raise capital and scale deposits.",
+  "build trust and authority.",
+  "own their category.",
+  "scale marketing budget profitably.",
+  "create a narrative that wins.",
 ];
 // Progress recorded in 3 categories. Documented results only (see context/09 for the full tracker).
 // `note` explains company-level figures so they are never read as marketing results alone.

@@ -40,7 +40,7 @@ Do not add a fifth "wow" moment without removing one. One great moment beats ten
 2. **One accent.** Cobalt blue is the only "brand" colour. The tag palette is for labels only, never for text or large surfaces (except work tiles, see 6.6).
 3. **Serif speaks, mono labels, sans explains.** Headlines in Newsreader, labels in Space Mono caps, reading text in Figtree. Never swap these roles.
 4. **Square, not round.** Corners are 2–4px. No pill-shaped buttons except the ShinyButton CTA. No round icon buttons.
-5. **Hairlines over boxes.** Separate content with 1px rules before reaching for a card.
+5. **Hairlines over boxes.** Separate content with 1px rules before reaching for a card. Exception: the **landing page uses no borders or lines at all** (no header or footer rules, no row dividers, no scroll-progress bar); spacing alone separates sections.
 6. **Real content only.** Never invent metrics, clients, logos, testimonials or team members (see section 9).
 7. **Motion with a reason.** Every animation orients, reveals, rewards or delights, and every one has a reduced-motion fallback.
 8. **Both themes are first-class.** Every change is checked in light and dark mode.
@@ -142,6 +142,7 @@ Keep to these steps. Don't invent in-between sizes.
 
 - **Container:** `.wrap` is 80% of the viewport from 768px up, and full width with a 16px gutter on phones. Never let content touch the edges.
 - **Sections:** `.section` is 96px vertical padding on mobile and 152px from 768px. Separate sections with `border-t border-rule`, not with background changes.
+- **Landing-page spacing scale** (tokens on `:root`): `--s-section` clamp(64px, 8vw, 112px) between every block (header → hero → companies → How I operate → footer → footer meta); `--s-inner` 32px from a heading to its content (and before the footer wordmark); `--s-label` 16px from an eyebrow to what it labels, and between year rows. Use only these three on the landing page.
 - **Section heading:** eyebrow (mono caps) → `.h2` → optional `.lede`, max 640px wide, 56px gap below.
 - **Grids:** two columns for showcase content (work tiles), a label column + content column for detail pages (`Block`: 200px label, content max 62ch). Asymmetry is good; centring everything is not.
 - **Rows:** lists of posts, roles and markets use `.row`: hairline separated, title on the left, mono meta on the right.
@@ -220,9 +221,17 @@ The home page no longer shows case-study tiles (removed 29 Nov 2026). If tiles c
 
 Only the bento grid (`ContactBento`). Its button is a `.tag` in `--t5`, opening email when `profile.email` is set, otherwise Telegram, otherwise `/socials`. The contact form is not used.
 
+### 6.10 Number cubes (How I operate)
+
+`NumberCube`: a 40px CSS 3D cube (six faces, `preserve-3d`) in the tag colour for its step (`--t1`…), tilted to show front, side and top, with the step number in Space Mono on the front and back faces only. It spins one full turn (1s, expo-out) when its rule is hovered or focused. Pure CSS; still under reduced motion. The section is compact: serif heading at clamp(24–32px), titles 15px, body 13.5px.
+
+### 6.11 Smooth scroll
+
+Lenis (`SmoothScroll` in the root layout, pinned version) eases wheel scrolling site-wide while native scroll stays underneath, so anchors, sticky elements and keyboard work. Off for reduced motion and on /admin. Use `scrollToTop()` from `SmoothScroll` for back-to-top buttons.
+
 ### 6.9 Companies by year (home)
 
-Replaces the old marquee. Newest year first, from 2018. Each year is a hairline row: the year in Newsreader on the left, companies wrapping on the right. A company is a 22px accent-soft monogram square, its name, then (when it has a link) a pixel arrow that nudges gently and the domain in mono. On hover the arrow jumps forward and the domain turns accent. Companies without a link show name only. Data: `src/content/journey.ts`, editable in /admin → Hero → Journey; `year: 0` hides an entry.
+Replaces the old marquee. Compact by design: newest year first, from 2018, one tight hairline row per year with the year in Newsreader 15px on the left and companies wrapping on the right. A company is a 15px accent-soft monogram square and its name (13px); linked companies add a small pixel up-right arrow that stays still and only animates on click (flies out up-right, drops back in). The domain is never shown (it is the link's tooltip). Data: `src/content/journey.ts`, editable in /admin → Hero → Journey; `year: 0` hides an entry.
 
 ---
 
