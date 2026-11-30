@@ -95,7 +95,7 @@ export default async function AboutPage() {
         </Block>
 
         <Block label={t.moreLabel}>
-          <p className="text-[15px]"><Link href="/portfolio" className="tlink">{t.portfolioLink}</Link> · <Link href="/cv" className="tlink">{t.cvLink}</Link></p>
+          <p className="text-[15px]"><Link href="/portfolio" className="tlink">{t.portfolioLink}</Link></p>
         </Block>
 
         <Block label={t.elsewhereLabel}>

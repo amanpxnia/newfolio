@@ -23,7 +23,7 @@ function Entry({ it }: { it: JourneyItem }) {
   const name = <span className="text-[13px] font-medium tracking-[-0.01em]">{it.name}</span>;
   if (!it.url) return <span className="inline-flex items-center gap-1.5">{icon}{name}</span>;
   return (
-    <a href={it.url} target="_blank" rel="noopener" title={host(it.url)} onClick={() => setClicks((n) => n + 1)} className="journey-link group inline-flex items-center gap-1.5">
+    <a href={it.url} target="_blank" rel="noopener" title={host(it.url)} aria-label={`${it.name}, opens ${host(it.url)}`} onClick={() => setClicks((n) => n + 1)} className="journey-link group inline-flex items-center gap-1.5">
       {icon}
       {name}
       <span key={clicks} className="journey-arrow text-faint transition-colors group-hover:text-accent" data-launch={clicks > 0} aria-hidden><Icon name="arrow-up-right" size={8} /></span>

@@ -58,7 +58,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <HomeLink />
       <main>
         <article className="wrap pb-10 pt-14 md:pt-20">
-          <Link href="/work" className="eyebrow transition-colors hover:text-ink"><Icon name="arrow-left" className="mr-2" />{t.back}</Link>
+          <Link href="/portfolio" className="eyebrow transition-colors hover:text-ink"><Icon name="arrow-left" className="mr-2" />{t.back}</Link>
 
           <header className="mt-10 md:mt-14">
             <div className="eyebrow">{c.company} · {c.role}{c.when ? ` · ${c.when}` : ""}</div>

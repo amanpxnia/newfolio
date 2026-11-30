@@ -15,10 +15,8 @@ export default async function LinksPage() {
   const t = copy.links;
   const latest = blog[0];
   const links = [
-    { href: "/work", label: t.caseStudies },
     ...(latest ? [{ href: `/blog/${latest.slug}`, label: `${t.latest} ${latest.title}` }] : []),
     { href: "/portfolio", label: t.portfolio },
-    { href: "/cv", label: t.cvs },
     { href: "/", label: t.website },
   ];
   return (

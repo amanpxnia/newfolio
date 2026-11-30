@@ -17,7 +17,6 @@ export default async function LeadBlock() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <ShinyButton href="/contact" size="md">{copy.common.getInTouch} <Icon name="arrow-right" /></ShinyButton>
             <Link href="/contact?need=advisory" className="btn btn-ghost">{copy.common.advisoryCall}</Link>
-            <Link href="/cv" className="btn btn-ghost">{copy.common.downloadCv}</Link>
           </div>
         </div>
         <div className="mt-20 md:mt-24">

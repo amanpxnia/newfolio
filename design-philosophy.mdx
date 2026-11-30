@@ -158,11 +158,11 @@ Keep to these steps. Don't invent in-between sizes.
 - **Home page only.** Inner pages have no header or footer; they show just the plain home icon at the top left (`src/components/HomeLink.tsx`).
 
 - Three zones: the pixel `home` icon on the left (plain, in the theme's ink colour, accent on hover), the tag row centred, the theme toggle on the right. No name or logo in the header.
-- Tags: WORK, WRITING, ABOUT, MORE ▾, CONTACT, in that order, coloured `--t1` to `--t5`.
+- Tags: WRITING, ABOUT, MORE ▾, CONTACT, in that order (coloured `--t1`, `--t2`, `--t4`, `--t5`). There is no Work list or CV page; case studies live at `/work/<slug>` and are listed on `/portfolio`.
 - Tags drop in one by one on load (60ms stagger). The current page's tag gets an ink outline (`aria-current="page"`).
 - Sticky. Transparent at the top, then paper at 82% opacity with a 12px blur and a bottom hairline once scrolled.
 - Phones: tags move to their own centred row under the home tag. No hamburger menu.
-- MORE opens a dropdown (CV, Music, Books, Gear, Socials) on hover or click and closes on Escape or an outside click.
+- MORE opens a dropdown (Music, Books, Gear, Socials) on hover or click and closes on Escape or an outside click.
 
 ### 6.2 Paper tag (`.tag`)
 
