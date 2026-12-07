@@ -15,7 +15,15 @@ const host = (u: string) => {
 
 function Entry({ it }: { it: JourneyItem }) {
   const [clicks, setClicks] = useState(0);
-  const icon = (
+  const img = "h-[15px] w-[15px] shrink-0 rounded-[2px] object-contain";
+  const icon = it.logo ? (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={it.logo} alt="" width={15} height={15} loading="lazy" decoding="async" className={`${img} ${it.logoDark ? "logo-light" : ""}`} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {it.logoDark && <img src={it.logoDark} alt="" width={15} height={15} loading="lazy" decoding="async" className={`${img} logo-dark`} />}
+    </>
+  ) : (
     <span className="grid h-[15px] w-[15px] shrink-0 place-items-center rounded-[2px] bg-[var(--accent-soft)] font-[family-name:var(--font-space-mono)] text-[6.5px] font-bold leading-none text-accent" aria-hidden>
       {mark(it.name)}
     </span>

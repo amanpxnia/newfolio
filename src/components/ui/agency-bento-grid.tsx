@@ -16,6 +16,8 @@ export interface GridTile {
   name: string;
   /** Short monogram shown on the tile (e.g. "SNX"). */
   mark: string;
+  /** Optional logo shown instead of the monogram. */
+  logo?: React.ReactNode;
 }
 
 export interface MarqueeItem {
@@ -158,7 +160,7 @@ export function AgencyBentoGrid({
                             transition={{ type: "spring", stiffness: 260, damping: 20 }}
                             className="font-mono text-[13px] font-semibold tracking-[-0.02em] text-accent"
                           >
-                            {t.mark}
+                            {t.logo ?? t.mark}
                           </motion.span>
                         </div>
                         <motion.div

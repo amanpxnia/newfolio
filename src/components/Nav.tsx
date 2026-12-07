@@ -10,11 +10,13 @@ import { Icon } from "@/components/ui/icons";
 const TAG_COLORS = ["var(--t1)", "var(--t2)", "var(--t3)", "var(--t4)", "var(--t5)"];
 
 const navLinks = (t: Copy["nav"]) => [
+  { href: "/work", label: t.work },
   { href: "/blog", label: t.writing },
   { href: "/about", label: t.about },
 ];
 
 const moreLinks = (t: Copy["nav"]) => [
+  { href: "/cv", label: t.cv, hint: t.cvHint },
   { href: "/music", label: t.music, hint: t.musicHint },
   { href: "/books", label: t.books, hint: t.booksHint },
   { href: "/gear", label: t.gear, hint: t.gearHint },

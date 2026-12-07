@@ -221,6 +221,14 @@ The home page no longer shows case-study tiles (removed 29 Nov 2026). If tiles c
 
 Only the bento grid (`ContactBento`). Its button is a `.tag` in `--t5`, opening email when `profile.email` is set, otherwise Telegram, otherwise `/socials`. The contact form is not used.
 
+### 6.9b Client logos everywhere
+
+Wherever a client is named (case-study headers and "next" links, portfolio cards, the related-case card on posts, proof links on /work, the contact bento tiles and chips), use `ClientLogo` with the client's name. It looks the logo up in the companies list (hero.journey), including the `logoDark` version, so a logo is defined once. It renders nothing if the client has no logo.
+
+### 6.9c Writing
+
+`/blog` is deliberately bare: a serif page title, then for each post its title (serif), one-line subheading, and a mono meta line "N min read · date · reads". No categories, cards or rules. Newest first by `date`. The same meta line heads each post. Reads = the post's `baseViews` (starting count, editable per post) + real reads counted once per browser session via `/api/views/<slug>` (Upstash in production, `.data/views.json` locally).
+
 ### 6.10 Number cubes (How I operate)
 
 `NumberCube`: a 40px CSS 3D cube (six faces, `preserve-3d`) in the tag colour for its step (`--t1`…), tilted to show front, side and top, with the step number in Space Mono on the front and back faces only. It spins one full turn (1s, expo-out) when its rule is hovered or focused. Pure CSS; still under reduced motion. The section is compact: serif heading at clamp(24–32px), titles 15px, body 13.5px.
@@ -231,7 +239,7 @@ Lenis (`SmoothScroll` in the root layout, pinned version) eases wheel scrolling 
 
 ### 6.9 Companies by year (home)
 
-Replaces the old marquee. Compact by design: newest year first, from 2018, one tight hairline row per year with the year in Newsreader 15px on the left and companies wrapping on the right. A company is a 15px accent-soft monogram square and its name (13px); linked companies add a small pixel up-right arrow that stays still and only animates on click (flies out up-right, drops back in). The domain is never shown (it is the link's tooltip). Data: `src/content/journey.ts`, editable in /admin → Hero → Journey; `year: 0` hides an entry.
+Replaces the old marquee. Compact by design: newest year first, from 2018, one tight hairline row per year with the year in Newsreader 15px on the left and companies wrapping on the right. A company is its favicon (15px, from `/public/logos/<slug>.png`, set via `logo` in journey.ts; logos that are black or vanish on the dark page also get a `logoDark` file, swapped in by the `.logo-light` / `.logo-dark` classes) or, without one, a 15px accent-soft monogram square, then its name (13px); linked companies add a small pixel up-right arrow that stays still and only animates on click (flies out up-right, drops back in). The domain is never shown (it is the link's tooltip). Data: `src/content/journey.ts`, editable in /admin → Hero → Journey; `year: 0` hides an entry.
 
 ---
 
@@ -242,7 +250,7 @@ All icons are **pixel icons** drawn on a small grid, defined in `src/components/
 - Rendered as one SVG path in `currentColor`, with `shape-rendering: crispEdges`. They inherit text colour.
 - Default size 12px, which is the height of a 9-row grid. Use 9–15px. Inside tags use 11px.
 - Decorative by default (`aria-hidden`). Pass `label` only when the icon is the only content of a control.
-- Available: `arrow-right`, `arrow-left`, `arrow-up`, `arrow-down`, `arrow-up-right`, `download`, `chevron-down`, `close`, `check`, `sun`, `moon`, `home`, `mail`, plus brand marks `x`, `linkedin`, `telegram`.
+- Available: `arrow-right`, `arrow-left`, `arrow-up`, `arrow-down`, `arrow-up-right`, `download`, `chevron-down`, `close`, `check`, `sun`, `moon`, `home`, `mail`, plus brand marks `x`, `linkedin`, `telegram`, `discord`, `youtube`, `devto`, `hackerrank`, `producthunt`, `paragraph`.
 - Meanings: `arrow-right` = go to an internal page; `arrow-up-right` = opens an external site; `arrow-left` = back; `arrow-up` = back to top; `download` = file download.
 - **To add an icon,** draw it in the `GRIDS` object as rows of `#` (filled) and `.` (empty), all rows the same width. Prefer 9×9 for UI glyphs and up to 11×11 for brand marks. Strokes are one cell thick. Check it at 3× zoom in both themes.
 - Icon containers are square (2–3px radius), never circles.

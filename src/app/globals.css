@@ -64,6 +64,15 @@
   --font-mono: var(--font-space-mono), ui-monospace, monospace;
 }
 
+/* Theme-specific logo files: .logo-light shows in light mode, .logo-dark in dark mode */
+.logo-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-light { display: none; }
+  :root:not([data-theme="light"]) .logo-dark { display: inline-block; }
+}
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: inline-block; }
+
 /* Custom cursor: hide the system arrow only on fine pointers once our cursor is live */
 html[data-cursor="on"], html[data-cursor="on"] * { cursor: none !important; }
 html[data-cursor="on"] input, html[data-cursor="on"] textarea, html[data-cursor="on"] [contenteditable] { cursor: text !important; }

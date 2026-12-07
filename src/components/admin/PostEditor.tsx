@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Post, PostBlock, PostImage } from "@/content/posts";
+import { formatDate, type Post, type PostBlock, type PostImage } from "@/content/posts";
 import PostBody, { PostFigure } from "@/components/PostBody";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { Icon } from "@/components/ui/icons";
@@ -35,7 +35,7 @@ const slugify = (s: string) =>
 const stable = (v: unknown): string =>
   JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a.localeCompare(b))) : x));
 
-const EMPTY: Post = { slug: "", title: "", category: "", mins: 1, summary: "", body: [{ p: "" }], draft: true };
+const EMPTY: Post = { slug: "", title: "", category: "", mins: 1, summary: "", body: [{ p: "" }], draft: true, date: new Date().toISOString().slice(0, 10) };
 
 // ───────────── Image picker (upload, drop, paste URL) ─────────────
 
@@ -138,6 +138,14 @@ export default function PostEditor({ initial, isNew, related, categories }: { in
   const [slugTouched, setSlugTouched] = useState(!isNew);
   const [minsTouched, setMinsTouched] = useState(!isNew);
   const [tab, setTab] = useState<"write" | "preview">("write");
+  // Wide screens: editor and live preview side by side (no tabs).
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1280px)");
+    const on = () => setWide(mq.matches);
+    on(); mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
   const [importing, setImporting] = useState<string | null>(null);
   const [status, setStatus] = useState<{ kind: "idle" | "busy" | "ok" | "err"; msg?: string }>({ kind: "idle" });
   const savedRef = useRef(stable(start));
@@ -228,30 +236,184 @@ export default function PostEditor({ initial, isNew, related, categories }: { in
   const live = !isNew && !initial?.draft;
 
   return (
-    <main className="mx-auto w-full max-w-[1100px] px-4 pb-32 pt-8 md:px-8">
+    <main className={`mx-auto w-full px-4 pb-32 pt-8 md:px-8 ${wide ? "max-w-[1760px]" : "max-w-[1100px]"}`}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <Link href="/admin/blog" className="eyebrow transition-colors hover:text-ink"><Icon name="arrow-left" className="mr-2" />All posts</Link>
           <h1 className="serif mt-3 truncate text-[clamp(28px,4vw,40px)] leading-[1.05] tracking-[-0.035em]">{isNew ? "New post" : post.title || "Untitled"}</h1>
         </div>
-        <div className="tags flex items-center gap-2" role="tablist" aria-label="Editor view">
+        {!wide && <div className="tags flex items-center gap-2" role="tablist" aria-label="Editor view">
           {(["write", "preview"] as const).map((t) => (
             <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className="tag" style={{ ["--tag-bg" as string]: tab === t ? "var(--t1)" : "var(--card)" }}>
               {t === "write" ? "Write" : "Preview"}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
 
-      {tab === "preview" ? (
-        <article className="mx-auto mt-10 max-w-[680px]">
+      {wide ? (
+        <div className="mt-8 grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-8">
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+          {/* Main column: title, summary, body */}
+          <div className="grid min-w-0 content-start gap-6">
+            <label className="block">
+              <span className={label}>Title</span>
+              <input className={`${input} serif text-[26px] tracking-[-0.03em]`} value={post.title} onChange={(e) => set("title", e.target.value)} placeholder="A short, concrete title" autoFocus={isNew} />
+            </label>
+            <label className="block">
+              <span className={label}>Summary <span className="normal-case text-faint">(shown in lists and link previews)</span></span>
+              <textarea className={input} rows={2} value={post.summary} onChange={(e) => set("summary", e.target.value)} placeholder="One sentence on what the reader learns." />
+            </label>
+
+            <div>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <span className="eyebrow">Body</span>
+                <button type="button" className="text-[13px] text-muted hover:text-ink" onClick={() => setImporting(importing === null ? "" : null)}>
+                  {importing === null ? "Paste text / Markdown" : "Cancel import"}
+                </button>
+              </div>
+
+              {importing !== null && (
+                <div className="card mb-4 grid gap-3 p-4">
+                  <textarea className={`${input} font-mono text-[13px]`} rows={10} value={importing} onChange={(e) => setImporting(e.target.value)} placeholder={"Paste your draft. Supported:\n# Heading\n- list item\n> quote\n![alt text](https://image-url)\nBlank lines separate paragraphs."} autoFocus />
+                  <div className="flex items-center gap-3">
+                    <button type="button" className="btn btn-ghost !h-9" onClick={applyImport}>Add as blocks</button>
+                    <span className="text-[12.5px] text-faint">{markdownToBlocks(importing).length} blocks</span>
+                  </div>
+                </div>
+              )}
+
+              <ol className="grid gap-3">
+                {blocks.map((r, i) => {
+                  const k = kindOf(r.b);
+                  return (
+                    <li key={r.id} className="card group min-w-0 p-3 md:p-4">
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <select
+                          aria-label="Block type"
+                          value={k}
+                          onChange={(e) => convert(r.id, e.target.value as Kind)}
+                          className="rounded-[2px] border border-rule bg-paper px-1.5 py-0.5 font-[family-name:var(--font-space-mono)] text-[11px] uppercase text-muted"
+                        >
+                          {KINDS.map((x) => <option key={x.kind} value={x.kind}>{x.label}</option>)}
+                        </select>
+                        <div className="flex items-center gap-1.5">
+                          <button type="button" className={mini} onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up"><Icon name="arrow-up" size={10} /></button>
+                          <button type="button" className={mini} onClick={() => move(i, 1)} disabled={i === blocks.length - 1} aria-label="Move down"><Icon name="arrow-down" size={10} /></button>
+                          <button type="button" className={mini} onClick={() => addBlock("p", r.id)} aria-label="Add paragraph below" title="Add paragraph below">+</button>
+                          <button type="button" className={mini} onClick={() => remove(r.id)} aria-label="Delete block"><Icon name="close" size={9} /></button>
+                        </div>
+                      </div>
+                      <BlockField b={r.b} onChange={(b) => setBlock(r.id, b)} />
+                    </li>
+                  );
+                })}
+              </ol>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="eyebrow mr-1">Add</span>
+                {KINDS.map((x) => (
+                  <button key={x.kind} type="button" className="pill transition-colors hover:text-ink hover:[box-shadow:inset_0_0_0_1px_var(--accent)]" onClick={() => addBlock(x.kind)}>
+                    + {x.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Side column: publishing details */}
+          <aside className="grid content-start gap-5 lg:sticky lg:top-20 lg:self-start">
+            <div className="card grid gap-4 p-4">
+              {!isNew && <div>
+                <span className={label}>Status</span>
+                <div className="grid grid-cols-2 gap-1 rounded-[3px] border border-rule p-1">
+                  {[{ v: true, l: "Draft" }, { v: false, l: "Published" }].map((o) => (
+                    <button key={o.l} type="button" onClick={() => set("draft", o.v || undefined)} aria-pressed={!!post.draft === o.v}
+                      className={`rounded-[2px] py-1.5 font-[family-name:var(--font-space-mono)] text-[12px] uppercase transition-colors ${!!post.draft === o.v ? "bg-ink text-[var(--paper)]" : "text-muted hover:text-ink"}`}>
+                      {o.l}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-[12px] text-faint">{post.draft ? "Hidden from the site. You can preview it while signed in." : "Visible on the site after you save."}</p>
+              </div>}
+
+              <label className="block">
+                <span className={label}>URL</span>
+                <div className="flex items-center rounded-[3px] border border-rule bg-card focus-within:border-[var(--accent)]">
+                  <span className="pl-3 text-[13px] text-faint">/blog/</span>
+                  <input className="w-full bg-transparent py-2 pr-3 text-[14px] outline-none" value={post.slug} onChange={(e) => { setSlugTouched(true); set("slug", slugify(e.target.value) || e.target.value.toLowerCase()); }} placeholder="post-url" />
+                </div>
+                {!isNew && post.slug !== initial?.slug && <span className="mt-1 block text-[12px] text-[#b7791f]">Changing the URL breaks old links to this post.</span>}
+              </label>
+
+              <label className="block">
+                <span className={label}>Category</span>
+                <input className={input} list="post-categories" value={post.category} onChange={(e) => set("category", e.target.value)} placeholder="e.g. Growth economics" />
+                <datalist id="post-categories">{categories.map((c) => <option key={c} value={c} />)}</datalist>
+              </label>
+
+              <label className="block">
+                <span className={label}>Publish date</span>
+                <input className={input} type="date" value={post.date ?? ""} onChange={(e) => set("date", e.target.value || undefined)} />
+              </label>
+
+              <label className="block">
+                <span className={label}>Starting reads</span>
+                <input className={input} type="number" min={0} value={post.baseViews ?? 0} onChange={(e) => set("baseViews", Number(e.target.value) || undefined)} />
+                <span className="mt-1 block text-[12px] text-faint">Shown reads = this number + real reads. Set 0 to show real reads only.</span>
+              </label>
+
+              <label className="block">
+                <span className={label}>Reading time (min)</span>
+                <input className={input} type="number" min={1} max={120} value={post.mins} onChange={(e) => { setMinsTouched(true); set("mins", Number(e.target.value) || 1); }} />
+                {!minsTouched && <span className="mt-1 block text-[12px] text-faint">Worked out from the word count.</span>}
+              </label>
+
+              <label className="block">
+                <span className={label}>Related case study</span>
+                <select className={input} value={post.related ?? ""} onChange={(e) => set("related", e.target.value || undefined)}>
+                  <option value="">None</option>
+                  {related.map((c) => <option key={c.slug} value={c.slug}>{c.title}</option>)}
+                </select>
+              </label>
+            </div>
+
+            <div className="card p-4">
+              <span className={label}>Cover image</span>
+              <ImagePicker value={post.cover} onChange={(v) => set("cover", v)} />
+            </div>
+
+            {!isNew && (
+              <div className="flex flex-wrap items-center gap-4 px-1 text-[13.5px]">
+                <a href={`/blog/${initial!.slug}`} target="_blank" className="tlink">View on site <Icon name="arrow-up-right" /></a>
+                <button type="button" onClick={del} className="text-[#d14343] hover:underline" disabled={busy}>Delete post</button>
+              </div>
+            )}
+          </aside>
+        </div>
+          <aside className="sticky top-[72px] h-[calc(100vh-72px-88px)] min-w-0 overflow-y-auto rounded-[4px] border border-rule bg-paper px-8 pb-10 pt-6">
+            <div className="eyebrow mb-8 flex items-center gap-2"><span className="h-[6px] w-[6px] bg-[#22a06b]" aria-hidden />Live preview</div>
+        <article className="mx-auto max-w-[680px]">
           {post.draft && <p className="tag pointer-events-none" style={{ ["--tag-bg" as string]: "var(--t4)" }}>Draft</p>}
-          <div className="eyebrow mt-6">{post.category || "Category"} · {post.mins} min read</div>
+          <div className="eyebrow mt-6">{post.mins} min read{post.date ? <> · {formatDate(post.date)}</> : null}</div>
           <h2 className="serif mt-4 text-[clamp(36px,5.6vw,64px)] leading-[1.02] tracking-[-0.04em]">{post.title || "Untitled"}</h2>
           <p className="lede mt-5">{post.summary}</p>
           {post.cover?.url && <div className="mt-10"><PostFigure img={post.cover} /></div>}
           <div className="mt-12 border-t border-rule pt-12"><PostBody body={payload().body.filter((b) => !("img" in b) || b.img)} /></div>
         </article>
+          </aside>
+        </div>
+      ) : tab === "preview" ? (
+        <div className="mt-10">
+        <article className="mx-auto max-w-[680px]">
+          {post.draft && <p className="tag pointer-events-none" style={{ ["--tag-bg" as string]: "var(--t4)" }}>Draft</p>}
+          <div className="eyebrow mt-6">{post.mins} min read{post.date ? <> · {formatDate(post.date)}</> : null}</div>
+          <h2 className="serif mt-4 text-[clamp(36px,5.6vw,64px)] leading-[1.02] tracking-[-0.04em]">{post.title || "Untitled"}</h2>
+          <p className="lede mt-5">{post.summary}</p>
+          {post.cover?.url && <div className="mt-10"><PostFigure img={post.cover} /></div>}
+          <div className="mt-12 border-t border-rule pt-12"><PostBody body={payload().body.filter((b) => !("img" in b) || b.img)} /></div>
+        </article>
+        </div>
       ) : (
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
           {/* Main column: title, summary, body */}
@@ -353,6 +515,17 @@ export default function PostEditor({ initial, isNew, related, categories }: { in
               </label>
 
               <label className="block">
+                <span className={label}>Publish date</span>
+                <input className={input} type="date" value={post.date ?? ""} onChange={(e) => set("date", e.target.value || undefined)} />
+              </label>
+
+              <label className="block">
+                <span className={label}>Starting reads</span>
+                <input className={input} type="number" min={0} value={post.baseViews ?? 0} onChange={(e) => set("baseViews", Number(e.target.value) || undefined)} />
+                <span className="mt-1 block text-[12px] text-faint">Shown reads = this number + real reads. Set 0 to show real reads only.</span>
+              </label>
+
+              <label className="block">
                 <span className={label}>Reading time (min)</span>
                 <input className={input} type="number" min={1} max={120} value={post.mins} onChange={(e) => { setMinsTouched(true); set("mins", Number(e.target.value) || 1); }} />
                 {!minsTouched && <span className="mt-1 block text-[12px] text-faint">Worked out from the word count.</span>}
@@ -384,7 +557,7 @@ export default function PostEditor({ initial, isNew, related, categories }: { in
 
       {/* Sticky save bar */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-[color-mix(in_srgb,var(--paper)_92%,transparent)] backdrop-blur">
-        <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
+        <div className={`mx-auto flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8 ${wide ? "max-w-[1760px]" : "max-w-[1100px]"}`}>
           <span className="text-[13.5px]" role="status" style={{ color: status.kind === "err" ? "#d14343" : undefined }}>
             {busy ? "Saving…" : status.msg ?? (dirty ? "Unsaved changes" : isNew ? "New post" : live ? "Live on the site" : "Draft")}
           </span>

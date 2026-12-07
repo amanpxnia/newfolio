@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/icons";
 export default function HomeLink() {
   const label = useContent().copy.nav.home;
   return (
-    <div className="wrap pt-5 md:pt-6">
+    <div className="wrap pt-5 md:pt-6 print:hidden">
       <Link
         href="/"
         aria-label={label}

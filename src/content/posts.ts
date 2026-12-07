@@ -18,15 +18,28 @@ export type Post = {
   related?: string; // case study slug
   cover?: PostImage;
   draft?: boolean; // drafts are hidden from the public site
+  date?: string; // publish date, YYYY-MM-DD
+  baseViews?: number; // starting read count; real reads are added on top
   body: PostBlock[];
 };
 
 /** Posts visitors may see. */
-export const published = (posts: Post[]) => posts.filter((p) => !p.draft);
+export const published = (posts: Post[]) =>
+  posts.filter((p) => !p.draft).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+
+/** "1 Dec 2026" from "2026-12-01" (no timezone shifts). */
+export function formatDate(iso?: string): string {
+  const m = iso?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return "";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${Number(m[3])} ${months[Number(m[2]) - 1]} ${m[1]}`;
+}
 
 export const allPosts: Post[] = [
   {
     slug: "buying-attention-vs-acquiring-customers",
+    date: "2026-12-01",
+    baseViews: 1284,
     title: "$45K Spent, $4K Deposited",
     category: "Growth economics",
     mins: 3,
@@ -50,6 +63,8 @@ export const allPosts: Post[] = [
   },
   {
     slug: "45k-waitlist-organic-engine",
+    date: "2026-11-17",
+    baseViews: 932,
     title: "How We Built a 45K Waitlist With an Organic Engine",
     category: "FinTech",
     mins: 3,
@@ -76,6 +91,8 @@ export const allPosts: Post[] = [
   },
   {
     slug: "selling-survivability",
+    date: "2026-11-03",
+    baseViews: 1107,
     title: "Selling Survivability: Marketing a Post-Quantum Blockchain",
     category: "Web3",
     mins: 3,

@@ -40,16 +40,15 @@ export default function Footer() {
             const icon = SOCIAL_ICON[s.id];
             return (
               <li key={s.id}>
-                <a href={s.url} target="_blank" rel="noreferrer" className="tag tag-dark">
-                  {icon && <Icon name={icon} size={11} />}
-                  {s.label}
+                <a href={s.url} target="_blank" rel="noreferrer" aria-label={s.label} title={s.label} className="tag tag-dark !w-[26px] justify-center !px-0">
+                  {icon ? <Icon name={icon} size={11} /> : s.label}
                 </a>
               </li>
             );
           })}
           {email && (
             <li>
-              <a href={`mailto:${email}`} className="tag tag-dark"><Icon name="mail" size={11} />{t.email}</a>
+              <a href={`mailto:${email}`} aria-label={t.email} title={t.email} className="tag tag-dark !w-[26px] justify-center !px-0"><Icon name="mail" size={11} /></a>
             </li>
           )}
           <li>

@@ -20,7 +20,7 @@ export const copy = {
     menu: "Menu",
     close: "Close",
     cv: "CV",
-    cvHint: "Role-specific CVs",
+    cvHint: "Experience, skills and education",
     contact: "Contact",
   },
   footer: {
@@ -78,10 +78,10 @@ export const copy = {
     minRead: "min read",
   },
   work: {
-    eyebrow: "Selected work",
-    title: "Case studies.",
-    lede: "{count} engagements across five markets. Every number is labelled by source; profiles marked “In progress” are still being documented.",
-    filterAll: "All",
+    // /work page: how I work (moved from About on 3 Dec 2026). Section labels come from `about`.
+    eyebrow: "Work",
+    title: "How I",
+    titleAccent: "work.",
   },
   caseStudy: {
     back: "All case studies",
@@ -163,6 +163,12 @@ export const copy = {
     market5: "05 · Web3, DeFi & FinTech",
   },
   about: {
+    // About page body: three placeholder paragraphs (replace in /admin → Site text → About → Body).
+    body: [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Sed posuere consectetur est at lobortis. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum. Cras mattis consectetur purus sit amet fermentum. Nullam quis risus eget urna mollis ornare vel eu leo. Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor, vitae elementum sem porta at. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.",
+      "Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Etiam porta sem malesuada magna mollis euismod. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit. Nulla vitae elit libero, a pharetra augue. Donec sed odio dui. Vestibulum id ligula porta felis euismod semper. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Etiam porta sem malesuada magna mollis euismod, sed posuere consectetur est at lobortis.",
+      "Maecenas sed diam eget risus varius blandit sit amet non magna. Nullam id dolor id nibh ultricies vehicula ut id elit. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Sed posuere consectetur est at lobortis. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.",
+    ],
     eyebrow: "About",
     title: "From narrative to distribution",
     titleAccent: "to growth.",

@@ -14,9 +14,7 @@ const nextConfig: NextConfig = {
       { source: "/industries", destination: "/about", permanent: true },
       { source: "/industries/:slug*", destination: "/about", permanent: true },
       { source: "/framework", destination: "/", permanent: true },
-      // Work list and CV page removed (30 Nov 2026). Case-study pages (/work/:slug) and CV files (/cv/*.pdf) stay.
-      { source: "/work", destination: "/portfolio", permanent: false },
-      { source: "/cv", destination: "/", permanent: false },
+      // /work (3 Dec 2026) and /cv (8 Dec 2026) are pages again. Old CV files (/cv/*.pdf) stay.
       // Career timeline removed (28 Nov 2026).
       { source: "/experience", destination: "/about", permanent: false },
     ];

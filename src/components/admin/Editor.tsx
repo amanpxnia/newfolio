@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { Icon } from "@/components/ui/icons";
+import LivePreview from "@/components/admin/LivePreview";
 
 // Form editor generated from the content's own shape.
 // strings → text fields, numbers → number fields, booleans → checkboxes,
@@ -215,6 +216,14 @@ export default function Editor({ collection, label, hint, initial, edited, previ
   const [q, setQ] = useState("");
   const [json, setJson] = useState<string | null>(null);
   const dirty = useMemo(() => JSON.stringify(value) !== JSON.stringify(saved), [value, saved]);
+  // Live preview beside the form on wide screens (toggleable; remembered per browser).
+  const [showPreview, setShowPreview] = useState(false);
+  useEffect(() => {
+    let pref: string | null = null;
+    try { pref = localStorage.getItem("admin-preview"); } catch {}
+    setShowPreview(pref ? pref === "on" : window.matchMedia("(min-width: 1180px)").matches);
+  }, []);
+  const togglePreview = () => setShowPreview((v) => { try { localStorage.setItem("admin-preview", v ? "off" : "on"); } catch {} return !v; });
 
   const onSet = useCallback((p: Path, v: Json) => setValue((root) => setIn(root, p, v)), []);
 
@@ -262,14 +271,17 @@ export default function Editor({ collection, label, hint, initial, edited, previ
   const root = value;
 
   return (
-    <main className="mx-auto w-full max-w-[1100px] px-4 pb-32 pt-8 md:px-8">
+    <main className={`mx-auto w-full px-4 pb-32 pt-8 md:px-8 ${showPreview ? "max-w-[1760px]" : "max-w-[1100px]"}`}>
+     <div className={showPreview ? "grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" : ""}>
+     <div className="min-w-0">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-[30px] font-semibold tracking-[-0.035em]">{label}</h1>
           <p className="mt-1 text-[14.5px] text-muted">{hint}</p>
         </div>
         <div className="flex items-center gap-3 text-[13.5px]">
-          <a href={preview} target="_blank" className="tlink">Preview page <Icon name="arrow-up-right" /></a>
+          <button type="button" onClick={togglePreview} aria-pressed={showPreview} className="tlink">{showPreview ? "Hide live preview" : "Show live preview"}</button>
+          <a href={preview} target="_blank" className="text-muted hover:text-ink">Open page <Icon name="arrow-up-right" /></a>
           <button type="button" className="text-muted hover:text-ink" onClick={() => setJson(json === null ? JSON.stringify(value, null, 2) : null)}>{json === null ? "Edit as JSON" : "Back to form"}</button>
         </div>
       </div>
@@ -295,10 +307,19 @@ export default function Editor({ collection, label, hint, initial, edited, previ
           <div><button type="button" className="btn btn-ghost" onClick={applyJson}>Apply JSON to form</button></div>
         </div>
       )}
+     </div>
+      {showPreview && (
+        <aside className="hidden lg:block">
+          <div className="sticky top-[72px] h-[calc(100vh-72px-88px)]">
+            <LivePreview collection={collection} value={value} dirty={dirty} defaultPath={preview} />
+          </div>
+        </aside>
+      )}
+     </div>
 
       {/* Sticky save bar */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-[color-mix(in_srgb,var(--paper)_92%,transparent)] backdrop-blur">
-        <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8">
+        <div className={`mx-auto flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-8 ${showPreview ? "max-w-[1760px]" : "max-w-[1100px]"}`}>
           <span className="text-[13.5px]" role="status" style={{ color: status.kind === "err" ? "#d14343" : undefined }}>
             {status.kind === "busy" ? "Working…" : status.msg ?? (dirty ? "Unsaved changes" : edited ? "Edited version is live" : "Showing original text")}
           </span>

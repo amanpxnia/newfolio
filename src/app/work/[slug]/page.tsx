@@ -9,6 +9,7 @@ import { getContent } from "@/lib/content";
 import EvidenceTag from "@/components/EvidenceTag";
 import LeadBlock from "@/components/LeadBlock";
 import { Icon } from "@/components/ui/icons";
+import ClientLogo from "@/components/ClientLogo";
 
 export const dynamicParams = true;
 export function generateStaticParams() {
@@ -61,7 +62,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <Link href="/portfolio" className="eyebrow transition-colors hover:text-ink"><Icon name="arrow-left" className="mr-2" />{t.back}</Link>
 
           <header className="mt-10 md:mt-14">
-            <div className="eyebrow">{c.company} · {c.role}{c.when ? ` · ${c.when}` : ""}</div>
+            <div className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1"><ClientLogo name={c.company} size={16} /><span>{c.company} · {c.role}{c.when ? ` · ${c.when}` : ""}</span></div>
             <h1 className="h2 mt-4 max-w-[18ch]" style={{ fontSize: "clamp(36px, 6vw, 72px)", lineHeight: 1.02 }}>{c.title}</h1>
             <p className="lede mt-6">{c.hook}</p>
             <div className="mt-6 flex flex-wrap gap-2">{c.status === "profile" && <span className="pill" style={{ color: "var(--accent)", borderColor: "var(--accent)", background: "transparent" }}>{copy.common.inProgress}</span>}{c.tags.map((t) => <span key={t} className="pill">{t}</span>)}</div>
@@ -158,7 +159,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         {/* Next + hello */}
         <section className="wrap pb-24 pt-10 md:pb-32">
           <Link href={`/work/${next.slug}`} className="card spot group block p-7 md:p-10">
-            <div className="eyebrow">{t.next} · {next.company}</div>
+            <div className="eyebrow inline-flex items-center gap-2">{t.next} · <ClientLogo name={next.company} size={13} />{next.company}</div>
             <div className="mt-3 text-[clamp(24px,3vw,36px)] font-semibold leading-[1.1] tracking-[-0.035em]">
               {next.title}{" "}<span className="accent inline-block transition-transform group-hover:translate-x-1" aria-hidden><Icon name="arrow-right" /></span>
             </div>

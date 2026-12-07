@@ -7,7 +7,7 @@ import Editor from "@/components/admin/Editor";
 
 export const dynamic = "force-dynamic";
 
-const PREVIEW: Record<string, string> = { copy: "/", hero: "/", home: "/", blog: "/blog", caseStudies: "/portfolio", caseDepth: "/portfolio", markets: "/about", profile: "/contact", more: "/music" };
+const PREVIEW: Record<string, string> = { copy: "/", hero: "/", home: "/", blog: "/blog", caseStudies: "/portfolio", caseDepth: "/portfolio", markets: "/work", profile: "/contact", more: "/music", cv: "/cv" };
 
 export default async function EditCollection({ params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;

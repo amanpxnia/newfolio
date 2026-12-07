@@ -5,6 +5,7 @@ import PrintButton from "@/components/PrintButton";
 import { getContent } from "@/lib/content";
 import EvidenceTag from "@/components/EvidenceTag";
 import { Icon } from "@/components/ui/icons";
+import ClientLogo from "@/components/ClientLogo";
 
 export const metadata: Metadata = { title: "Portfolio", description: "One-page portfolio: problems, actions and results." };
 
@@ -37,7 +38,7 @@ export default async function PortfolioPage() {
         <div className="grid gap-6">
           {caseStudies.filter((c) => c.status !== "profile").map((c, i) => (
             <article key={c.slug} className="card p-7 md:p-10" style={{ breakInside: "avoid" }}>
-              <div className="eyebrow">{String(i + 1).padStart(2, "0")} · {c.company}</div>
+              <div className="eyebrow inline-flex items-center gap-2">{String(i + 1).padStart(2, "0")} · <ClientLogo name={c.company} size={13} />{c.company}</div>
               <h2 className="mt-2 text-[clamp(24px,3vw,34px)] font-semibold leading-[1.1] tracking-[-0.035em]">{c.title}</h2>
               {c.tricky && <p className="mt-3 text-[16px] text-muted">{c.tricky}</p>}
               <div className="mt-6 grid gap-8 md:grid-cols-[1.4fr_1fr]">

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { storeDel, storeGet, storeSet } from "@/lib/store";
-import { overrideKey } from "@/lib/content";
+import { draftKey, overrideKey } from "@/lib/content";
 import { defaults, deepMerge, isCollection } from "@/content/registry";
 import { canEdit } from "@/lib/admin-auth";
 
@@ -34,6 +34,7 @@ export async function PUT(req: Request, { params }: Ctx) {
   const got = Array.isArray(value) ? "array" : typeof value === "object" && value !== null ? "object" : typeof value;
   if (want !== got) return NextResponse.json({ error: `Expected ${want}.` }, { status: 400 });
   await storeSet(overrideKey(key), value);
+  await storeDel(draftKey(key)); // saved: the preview draft is no longer needed
   revalidatePath("/", "layout");
   return NextResponse.json({ ok: true });
 }
@@ -43,6 +44,7 @@ export async function DELETE(_: Request, { params }: Ctx) {
   const { key } = await params;
   if (!isCollection(key)) return NextResponse.json({ error: "Unknown collection." }, { status: 404 });
   await storeDel(overrideKey(key));
+  await storeDel(draftKey(key));
   revalidatePath("/", "layout");
   return NextResponse.json({ ok: true });
 }

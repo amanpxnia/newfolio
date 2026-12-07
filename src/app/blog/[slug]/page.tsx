@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Shell, SayHi } from "@/components/Shell";
-import { allPosts as defaultPosts, published } from "@/content/posts";
+import { allPosts as defaultPosts, formatDate, published } from "@/content/posts";
+import ReadCount from "@/components/ReadCount";
+import { getViews } from "@/lib/views";
 import PostBody, { PostFigure } from "@/components/PostBody";
 import { isAdmin } from "@/lib/admin-auth";
 import { getContent } from "@/lib/content";
 import { Icon } from "@/components/ui/icons";
+import ClientLogo from "@/components/ClientLogo";
 
 export const dynamicParams = true;
 export function generateStaticParams() {
@@ -42,7 +45,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <div className="mx-auto max-w-[680px]">
           <Link href="/blog" className="eyebrow transition-colors hover:text-ink"><Icon name="arrow-left" className="mr-2" />{t.back}</Link>
           {post.draft && <p className="tag pointer-events-none mt-8" style={{ ["--tag-bg" as string]: "var(--t4)" }}>Draft · only you can see this</p>}
-          <div className="eyebrow mt-10">{post.category} · {post.mins} {t.minRead}</div>
+          <div className="eyebrow mt-10">
+            {post.mins} {t.minRead}
+            {post.date && <> · <time dateTime={post.date}>{formatDate(post.date)}</time></>}
+            {!post.draft && <> · <ReadCount slug={post.slug} initial={(post.baseViews ?? 0) + (await getViews([post.slug]))[post.slug]} base={post.baseViews ?? 0} /></>}
+          </div>
           <h1 className="serif mt-4 text-[clamp(36px,5.6vw,64px)] leading-[1.02] tracking-[-0.04em]">{post.title}</h1>
           <p className="lede mt-5">{post.summary}</p>
 
@@ -54,7 +61,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
           {related && (
             <Link href={`/work/${related.slug}`} className="card spot group mt-16 block p-7">
-              <div className="eyebrow">{t.caseStudy} · {related.company}</div>
+              <div className="eyebrow inline-flex items-center gap-2">{t.caseStudy} · <ClientLogo name={related.company} size={13} />{related.company}</div>
               <div className="mt-2 text-[22px] font-semibold tracking-[-0.03em]">
                 {related.title}{" "}<span className="accent inline-block transition-transform group-hover:translate-x-1" aria-hidden><Icon name="arrow-right" /></span>
               </div>

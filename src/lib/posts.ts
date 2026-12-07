@@ -101,6 +101,13 @@ export function validatePost(input: unknown): Result {
   const post: Post = { slug, title, category, mins, summary, body };
   const related = str(o.related, 80);
   if (related) post.related = related;
+  const date = str(o.date, 10);
+  if (date) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) return { ok: false, error: "Use a real date for the publish date." };
+    post.date = date;
+  }
+  const base = Number(o.baseViews);
+  if (Number.isFinite(base) && base > 0) post.baseViews = Math.min(10_000_000, Math.round(base));
   if (o.draft === true) post.draft = true;
 
   if (o.cover && typeof o.cover === "object") {
