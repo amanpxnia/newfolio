@@ -1,6 +1,5 @@
 /**
- * TEMPORARY: admin login is switched OFF so /admin can be used on the live site without signing in.
- * Anyone with the URL can edit content while this is true.
- * Set it back to false (and redeploy) to require ADMIN_PASSWORD again.
+ * Set to true only to open /admin without a password (anyone with the URL can then edit the site).
+ * Login was switched back on on 8 Dec 2026. Requires ADMIN_PASSWORD in the environment.
  */
-export const ADMIN_AUTH_DISABLED = true;
+export const ADMIN_AUTH_DISABLED = false;
