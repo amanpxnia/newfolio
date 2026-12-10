@@ -38,11 +38,11 @@ type Result = { ok: true; post: Post } | { ok: false; error: string };
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const dim = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 && v < 20000 ? Math.round(v) : undefined);
 
-/** CDN (https) or local-dev (/uploads/…) image URLs only. Blocks javascript:, data: and friends. */
+/** CDN (https), local-dev (/uploads/…) or repo (/images/…) image URLs only. Blocks javascript:, data: and friends. */
 function imageUrl(v: unknown): string | null {
   const u = str(v, 1000);
   if (!u) return null;
-  if (u.startsWith("/uploads/") && !u.includes("..")) return u;
+  if ((u.startsWith("/uploads/") || u.startsWith("/images/")) && !u.includes("..")) return u;
   try {
     return new URL(u).protocol === "https:" ? u : null;
   } catch {

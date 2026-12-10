@@ -17,5 +17,5 @@ export default function ReadCount({ slug, initial, base }: { slug: string; initi
       .then((d: { count: number | null }) => { if (typeof d.count === "number") setTotal(base + d.count); })
       .catch(() => {});
   }, [slug, base]);
-  return <>{total.toLocaleString("en-GB")} reads</>;
+  return <>{total.toLocaleString("en-GB")} {total === 1 ? "read" : "reads"}</>;
 }

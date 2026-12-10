@@ -29,7 +29,7 @@ export default async function BlogIndex() {
                     <p className="eyebrow mt-3 text-faint">
                       {p.mins} {t.minRead}
                       {p.date && <> · <time dateTime={p.date}>{formatDate(p.date)}</time></>}
-                      {reads > 0 && <> · {reads.toLocaleString("en-GB")} reads</>}
+                      {reads > 0 && <> · {reads.toLocaleString("en-GB")} {reads === 1 ? "read" : "reads"}</>}
                     </p>
                   </Link>
                 </li>
